@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Pīwakawaka's Special Edition Information Technology Journey (2026–2031)</title>
+    <!-- HTTPS-Only External Dependencies: Tailwind CSS & Tone.js (Zero external audio URLs) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Playbook v2.0 Macron-Safe Typography: Lora 700 (retiring Fraunces 900) + Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Lora:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* Smartphone-First Touch & Scroll Architecture (Pīwakawaka Launch Standard v2.0):
+           Never freeze vertical panning on mobile, even when a swipe starts on a button or card */
+        html, body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #eef5fc; /* Playbook v2.0 Special Edition Sky/Blue/Indigo IT Blueprint */
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            overscroll-behavior-y: none;
+            color: #0f172a;
+        }
+
+        /* Macron-Safe Editorial Headings: Lora locked at 700 with font-synthesis disabled */
+        h1, h2, h3, .serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        /* Special Edition Information Technology & Network Blueprint Grid */
+        .it-blueprint-grid {
+            background-color: #eef5fc;
+            background-image:
+                radial-gradient(circle at 16% 18%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 84% 80%, rgba(99, 102, 241, 0.14) 0%, transparent 50%),
+                linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+            z-index: 0;
+        }
+
+        .animate-float { animation: float 4s ease-in-out infinite; transform-origin: bottom center; }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1) rotate(-1deg); }
+            50% { transform: translateY(-10px) scale(1.02) rotate(1deg); }
+            100% { transform: translateY(0px) scale(1) rotate(-1deg); }
+        }
+
+        .animate-bounce-fast { animation: bounce-fast 0.6s infinite; }
+        @keyframes bounce-fast { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+
+        .animate-pulse-glow { animation: pulse-glow 2.5s infinite alternate; }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 15px rgba(14, 165, 233, 0.35); }
+            100% { box-shadow: 0 0 32px rgba(79, 70, 229, 0.55); }
+        }
+
+        .game-btn {
+            box-shadow: 0 6px 0px rgba(30, 58, 138, 0.18);
+            transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.12s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease;
+            touch-action: pan-y !important;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(4px) !important;
+            box-shadow: 0 2px 0px rgba(30, 58, 138, 0.18) !important;
+        }
+        .level-locked { filter: grayscale(100%) opacity(0.62); pointer-events: none; }
+
+        .error-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+            40%, 60% { transform: translate3d(8px, 0, 0); }
+        }
+
+        .screen-container { transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease-in-out; }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        .particle { position: absolute; pointer-events: none; animation: pop 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards; z-index: 100; font-size: 2rem; }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot)); opacity: 0; }
+        }
+
+        .star-filled { filter: grayscale(0%) opacity(1) drop-shadow(0 0 6px #f59e0b); transform: scale(1.12); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .star-empty { filter: grayscale(100%) opacity(0.35); transform: scale(0.9); transition: all 0.3s; }
+
+        /* Unfrozen, Reliable Mobile Scroll System (Portrait & Landscape Safe) */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto !important;
+            overflow-x: hidden;
+        }
+        .scroll-area * {
+            touch-action: pan-y;
+        }
+
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(37, 99, 235, 0.08); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(37, 99, 235, 0.42); border-radius: 10px; }
+
+        .tts-active {
+            box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.55);
+            border-color: #f59e0b !important;
+            transform: scale(1.01);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .speech-bubble { position: relative; }
+        .speech-bubble::after {
+            content: ''; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+            border-width: 18px 18px 0; border-style: solid; border-color: #ffffff transparent transparent transparent;
+            display: block; width: 0; z-index: 1;
+        }
+        .speech-bubble::before {
+            content: ''; position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%);
+            border-width: 24px 24px 0; border-style: solid; border-color: #60a5fa transparent transparent transparent;
+            display: block; width: 0; z-index: 0;
+        }
+
+        .ambient-element { position: absolute; opacity: 0.34; animation: drift linear infinite; pointer-events: none; z-index: 0; font-size: 2.75rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08)); }
+        @keyframes drift { from { transform: translateX(-20vw) rotate(0deg); } to { transform: translateX(120vw) rotate(360deg); } }
+
+        .net-glow { position: absolute; top: -10%; left: -10%; width: 340px; height: 340px; background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(99, 102, 241, 0.11) 45%, rgba(255,255,255,0) 70%); border-radius: 50%; animation: pulse-glow-orb 5s infinite alternate; pointer-events: none; z-index: 0; }
+        @keyframes pulse-glow-orb { 0% { transform: scale(1); } 100% { transform: scale(1.18); } }
+
+        #level-visual { font-size: 3.75rem; line-height: 1; }
+        @media (min-width: 640px) { #level-visual { font-size: 5.5rem; } }
+    </style>
+</head>
+<body>
+
+    <!-- Information Technology & Connected Systems Blueprint Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden it-blueprint-grid">
+        <div class="net-glow"></div>
+        <div class="ambient-element" style="top: 12%; animation-duration: 48s; font-size: 3.4rem;">🌐</div>
+        <div class="ambient-element" style="top: 34%; animation-duration: 62s; animation-delay: -20s; font-size: 3rem;">🛰️</div>
+        <div class="ambient-element" style="top: 56%; animation-duration: 52s; animation-delay: -12s; font-size: 3.6rem;">🔐</div>
+        <div class="ambient-element" style="top: 78%; animation-duration: 68s; animation-delay: -32s; font-size: 3.2rem;">💻</div>
+        <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-sky-100/75 via-indigo-50/30 to-transparent"></div>
+    </div>
+
+    <!-- Modernised 10-Companion Native Aotearoa Wildlife Cast (Playbook v2.0: Pure Solid Geometry, Zero <defs>, Kererū Replacing Huntaway) -->
+    <!-- 1. Pīwakawaka (Flagship Lead: Hub Banner, Level 1, Domain 1 & Finale) -->
+    <template id="svg-piwakawaka">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Pīwakawaka companion">
+            <path d="M52,66 L10,44 C6,54 8,66 16,74 Z" fill="#334155"/>
+            <path d="M52,68 L14,68 C16,78 24,86 34,88 Z" fill="#f8fafc"/>
+            <path d="M54,70 L28,88 C36,94 46,94 54,88 Z" fill="#475569"/>
+            <path d="M50,65 L14,56 L50,69 Z" fill="#f8fafc"/>
+            <path d="M52,69 L24,80 L54,73 Z" fill="#1e293b"/>
+            <path d="M62,86 L58,104 M72,86 L74,104 M54,104 L63,104 M70,104 L79,104" stroke="#334155" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <ellipse cx="68" cy="68" rx="22" ry="20" fill="#c2783e"/>
+            <ellipse cx="73" cy="72" rx="14" ry="13" fill="#e2a66c"/>
+            <path d="M48,58 C56,48 74,52 78,66 C68,74 52,72 48,58 Z" fill="#6b4f3a"/>
+            <path d="M53,61 C60,55 70,58 73,65 C65,69 56,68 53,61 Z" fill="#85634a"/>
+            <circle cx="78" cy="44" r="15" fill="#334155"/>
+            <path d="M68,54 C76,58 88,56 91,50 C88,58 78,62 67,58 Z" fill="#f8fafc"/>
+            <path d="M67,58 C76,62 86,60 89,56 C86,63 76,66 66,61 Z" fill="#1e293b"/>
+            <path d="M72,36 C78,32 86,33 90,37 C85,36 78,36 72,39 Z" fill="#ffffff"/>
+            <path d="M92,43 L105,41 L93,48 Z" fill="#1e293b"/>
+            <circle cx="83" cy="42" r="3.4" fill="#0f172a"/>
+            <circle cx="84.2" cy="40.8" r="1.2" fill="#ffffff"/>
+        </svg>
+    </template>
+
+    <!-- 2. Kiwi -->
+    <template id="svg-kiwi">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Kiwi companion">
+            <path d="M52,88 L50,106 M44,106 L56,106 M74,88 L76,106 M70,106 L82,106" stroke="#c87d4b" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="66" cy="64" rx="34" ry="27" fill="#6b4832"/>
+            <path d="M44,54 C56,42 82,44 92,58 C82,52 60,52 44,62 Z" fill="#845a3f"/>
+            <ellipse cx="70" cy="70" rx="22" ry="16" fill="#7c543b"/>
+            <circle cx="38" cy="54" r="16" fill="#6b4832"/>
+            <circle cx="40" cy="51" r="11" fill="#7c543b"/>
+            <path d="M24,57 Q10,72 6,96 L11,96 Q16,74 28,62 Z" fill="#e7c7a0"/>
+            <circle cx="34" cy="49" r="3.2" fill="#0f172a"/>
+            <circle cx="35" cy="47.8" r="1.1" fill="#ffffff"/>
+        </svg>
+    </template>
+
+    <!-- 3. Kea -->
+    <template id="svg-kea">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Kea companion">
+            <path d="M50,90 L48,105 M43,105 L54,105 M68,90 L70,105 M64,105 L75,105" stroke="#475569" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M36,72 L12,96 L42,88 Z" fill="#3f5232"/>
+            <ellipse cx="58" cy="66" rx="26" ry="28" fill="#556b3e"/>
+            <path d="M44,54 C62,50 76,68 58,84 C44,82 38,68 44,54 Z" fill="#6a824e"/>
+            <path d="M46,66 C58,64 66,74 56,82 C48,80 44,72 46,66 Z" fill="#ea580c"/>
+            <circle cx="72" cy="40" r="19" fill="#556b3e"/>
+            <circle cx="70" cy="36" r="13" fill="#6a824e"/>
+            <path d="M88,34 C104,35 104,54 92,58 C95,48 92,44 86,44 Z" fill="#334155"/>
+            <circle cx="78" cy="36" r="3.4" fill="#0f172a"/>
+            <circle cx="79.2" cy="34.8" r="1.1" fill="#ffffff"/>
+        </svg>
+    </template>
+
+    <!-- 4. Tūī -->
+    <template id="svg-tui">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Tūī companion">
+            <path d="M54,88 L50,106 M46,106 L56,106 M68,88 L72,106 M66,106 L77,106" stroke="#1e293b" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <path d="M36,74 L12,94 L42,88 Z" fill="#0f172a"/>
+            <ellipse cx="60" cy="68" rx="26" ry="23" fill="#172554"/>
+            <path d="M40,62 C52,50 72,54 74,70 C62,78 44,74 40,62 Z" fill="#0f766e"/>
+            <path d="M48,66 L66,64" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="76" cy="42" r="16" fill="#1e293b"/>
+            <circle cx="74" cy="59" r="5.5" fill="#ffffff"/>
+            <circle cx="82" cy="57" r="5.5" fill="#f1f5f9"/>
+            <path d="M90,39 Q106,42 90,47 Z" fill="#0f172a"/>
+            <circle cx="81" cy="39" r="3.2" fill="#0f172a"/>
+            <circle cx="82" cy="37.8" r="1.1" fill="#ffffff"/>
+        </svg>
+    </template>
+
+    <!-- 5. Ruru -->
+    <template id="svg-ruru">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Ruru companion">
+            <path d="M48,92 L46,106 M42,106 L52,106 M72,92 L74,106 M68,106 L78,106" stroke="#b45309" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <ellipse cx="60" cy="72" rx="30" ry="26" fill="#5c4033"/>
+            <ellipse cx="60" cy="76" rx="19" ry="18" fill="#7c5644"/>
+            <circle cx="52" cy="72" r="3" fill="#fde68a"/>
+            <circle cx="68" cy="72" r="3" fill="#fde68a"/>
+            <circle cx="60" cy="82" r="3" fill="#fde68a"/>
+            <circle cx="60" cy="40" r="23" fill="#4a3020"/>
+            <circle cx="49" cy="40" r="9" fill="#facc15"/>
+            <circle cx="71" cy="40" r="9" fill="#facc15"/>
+            <circle cx="49" cy="40" r="4.2" fill="#0f172a"/>
+            <circle cx="71" cy="40" r="4.2" fill="#0f172a"/>
+            <circle cx="50.5" cy="38.5" r="1.4" fill="#ffffff"/>
+            <circle cx="72.5" cy="38.5" r="1.4" fill="#ffffff"/>
+            <path d="M55,48 L65,48 L60,57 Z" fill="#1e293b"/>
+        </svg>
+    </template>
+
+    <!-- 6. Takahē -->
+    <template id="svg-takahe">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Takahē companion">
+            <path d="M48,88 L46,106 M40,106 L54,106 M68,88 L70,106 M64,106 L78,106" stroke="#dc2626" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M22,68 L14,76 L28,78 Z" fill="#f8fafc"/>
+            <ellipse cx="56" cy="68" rx="33" ry="26" fill="#1d4ed8"/>
+            <path d="M28,62 C40,42 70,44 76,62 C62,72 38,72 28,62 Z" fill="#0d9488"/>
+            <circle cx="80" cy="44" r="17" fill="#1e3a8a"/>
+            <path d="M88,31 C96,31 108,42 94,54 L88,48 Z" fill="#dc2626"/>
+            <ellipse cx="88" cy="34" rx="5" ry="6" fill="#ef4444"/>
+            <circle cx="82" cy="40" r="3.2" fill="#0f172a"/>
+            <circle cx="83.2" cy="38.8" r="1.1" fill="#ffffff"/>
+        </svg>
+    </template>
+
+    <!-- 7. Kererū (Endemic New Zealand Wood Pigeon — Playbook v2.0 Replacement for Huntaway) -->
+    <template id="svg-kereru">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Kererū companion">
+            <path d="M52,92 L50,106 M44,106 L56,106 M68,92 L70,106 M64,106 L76,106" stroke="#dc2626" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+            <path d="M32,74 L12,96 L40,90 Z" fill="#334155"/>
+            <ellipse cx="60" cy="70" rx="28" ry="26" fill="#ffffff"/>
+            <path d="M32,64 C44,44 68,48 70,74 C56,82 36,80 32,64 Z" fill="#581c87"/>
+            <path d="M38,65 C48,52 64,56 66,72 C56,76 42,74 38,65 Z" fill="#0f766e"/>
+            <path d="M56,42 C72,40 86,50 86,62 C76,66 64,62 56,52 Z" fill="#047857"/>
+            <circle cx="76" cy="38" r="15" fill="#059669"/>
+            <path d="M89,36 L104,39 L90,44 Z" fill="#dc2626"/>
+            <circle cx="80" cy="36" r="4" fill="#ef4444"/>
+            <circle cx="80" cy="36" r="2.2" fill="#0f172a"/>
+            <circle cx="81" cy="35" r="0.9" fill="#ffffff"/>
+        </svg>
+    </template>
+
+    <!-- 8. Whio -->
+    <template id="svg-whio">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Whio companion">
+            <path d="M50,90 L48,104 M42,104 L55,104 M70,90 L72,104 M66,104 L79,104" stroke="#475569" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <ellipse cx="56" cy="70" rx="34" ry="23" fill="#475569"/>
+            <path d="M36,64 C48,54 70,56 76,72 C64,80 42,78 36,64 Z" fill="#64748b"/>
+            <path d="M68,62 C82,64 88,78 72,88 C64,84 62,72 68,62 Z" fill="#9a3412"/>
+            <circle cx="80" cy="44" r="15" fill="#475569"/>
+            <path d="M92,40 Q108,43 94,49 Z" fill="#f5e6d3"/>
+            <circle cx="101" cy="44.5" r="2.5" fill="#1e293b"/>
+            <circle cx="83" cy="40" r="3.6" fill="#facc15"/>
+            <circle cx="83" cy="40" r="1.9" fill="#0f172a"/>
+        </svg>
+    </template>
+
+    <!-- 9. Kekeno -->
+    <template id="svg-kekeno">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Kekeno companion">
+            <path d="M16,96 C38,106 82,104 92,76 C100,46 86,24 70,28 C58,31 54,48 44,62 C30,78 16,80 16,96 Z" fill="#475569"/>
+            <path d="M48,78 C58,94 82,90 74,72 Z" fill="#334155"/>
+            <ellipse cx="64" cy="64" rx="16" ry="11" fill="#64748b"/>
+            <circle cx="76" cy="40" r="3.4" fill="#0f172a"/>
+            <circle cx="77" cy="38.8" r="1.1" fill="#ffffff"/>
+            <circle cx="92" cy="36" r="4" fill="#0f172a"/>
+            <path d="M93,39 L106,43 M93,42 L105,48" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- 10. Kākāpō -->
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Kākāpō companion">
+            <path d="M48,94 L46,108 M41,108 L52,108 M72,94 L74,108 M68,108 L79,108" stroke="#64748b" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="60" cy="66" rx="34" ry="34" fill="#4d7c0f"/>
+            <ellipse cx="60" cy="70" rx="24" ry="24" fill="#65a30d"/>
+            <path d="M28,60 C22,74 28,88 38,84 C34,76 34,66 28,60 Z" fill="#3f6212"/>
+            <path d="M92,60 C98,74 92,88 82,84 C86,76 86,66 92,60 Z" fill="#3f6212"/>
+            <circle cx="60" cy="42" r="22" fill="#84cc16"/>
+            <circle cx="51" cy="41" r="7" fill="#bef264"/>
+            <circle cx="69" cy="41" r="7" fill="#bef264"/>
+            <circle cx="51" cy="41" r="3" fill="#0f172a"/>
+            <circle cx="69" cy="41" r="3" fill="#0f172a"/>
+            <circle cx="52" cy="40" r="1" fill="#ffffff"/>
+            <circle cx="70" cy="40" r="1" fill="#ffffff"/>
+            <path d="M54,48 L66,48 L60,59 Z" fill="#d6d3d1"/>
+        </svg>
+    </template>
+
+    <!-- 320px-Safe 5-Control Top-Right Bar (Playbook v2.0 Lesson 5: 4x28px + 44px speed + 4x4px gaps = 172px + 8px right margin = 180px) -->
+    <div id="top-controls" class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex gap-1 sm:gap-2.5 pointer-events-auto items-center">
+        <button id="btn-educator" aria-label="Open Educator Notes and Voice Settings" class="game-btn bg-amber-500 hover:bg-amber-400 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 md:w-14 md:h-14 flex items-center justify-center text-sm sm:text-xl md:text-2xl border-2 sm:border-4 border-white shadow-lg" title="Educator Notes & Voice Settings">🎓</button>
+        <button id="btn-sfx" data-silent-click="true" aria-label="Toggle Sound Effects" aria-pressed="true" class="game-btn bg-blue-600 hover:bg-blue-500 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 md:w-14 md:h-14 flex items-center justify-center text-sm sm:text-xl md:text-2xl border-2 sm:border-4 border-white shadow-lg ring-2 sm:ring-4 ring-amber-300" title="Sound Effects: On (Tap to mute)">🔔</button>
+        <button id="btn-music" data-silent-click="true" aria-label="Toggle Background Music" aria-pressed="false" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 md:w-14 md:h-14 flex items-center justify-center text-sm sm:text-xl md:text-2xl border-2 sm:border-4 border-white shadow-lg" title="Toggle Background Music">🎵</button>
+        <button id="btn-speed" data-silent-click="true" aria-label="Cycle Storytime Voice Speed" class="game-btn bg-indigo-700 hover:bg-indigo-600 text-white rounded-full px-1.5 sm:px-3.5 min-w-[44px] h-7 sm:h-12 md:h-14 flex items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-base font-extrabold border-2 sm:border-4 border-white shadow-lg whitespace-nowrap" title="Voice Speed: Storytime Slow (0.78x)">
+            <span id="speed-icon">🐢</span>
+            <span id="speed-label-mobile" class="sm:hidden tracking-tight">Slow</span>
+            <span id="speed-label-desktop" class="hidden sm:inline text-sm tracking-tight">Slow</span>
+        </button>
+        <button id="btn-speech" data-silent-click="true" aria-label="Read Active Prompt Aloud" class="game-btn bg-sky-600 hover:bg-sky-500 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 md:w-14 md:h-14 flex items-center justify-center text-sm sm:text-xl md:text-2xl border-2 sm:border-4 border-white shadow-lg" title="Read Aloud / Stop">🔊</button>
+    </div>
+
+    <!-- MAIN HUB SCREEN (Unified scroll-area: Portrait & Landscape Smartphone Safe) -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-12 sm:pt-20 md:pt-24 pb-24 z-20 pointer-events-auto scroll-area">
+        <div class="bg-white/95 p-3.5 sm:p-6 rounded-3xl shadow-2xl border-4 border-blue-400 mb-3 sm:mb-4 text-center max-w-4xl mx-3 z-10 shrink-0 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600"></div>
+
+            <!-- Mandatory Playbook v2.0 Front-Page Demographic Badge + Multilateral Standards Tag -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-2 mt-1">
+                <span id="demographic-badge" class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-950 border-2 border-amber-400 px-3 py-0.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide shadow-sm">
+                    🧒 Ages 4–6 Co-Play &amp; Ages 6–9+ Introductory Discovery
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-blue-100 text-blue-950 border border-blue-300 px-3 py-0.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider">
+                    🌐 Dec 2026 – 2031 • OECD / World Bank / United Nations Aligned
+                </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mb-1.5">
+                <div id="hub-mascot" class="shrink-0 animate-float transform scale-75 sm:scale-90 -my-3 sm:my-0"></div>
+                <h1 class="text-xl sm:text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-900 via-sky-700 to-indigo-700 pt-1.5 pb-0.5 drop-shadow-sm serif-heading">
+                    Pīwakawaka's Special Edition Information Technology Journey
+                </h1>
+            </div>
+
+            <p class="text-slate-800 text-xs sm:text-lg font-bold mb-2.5 sm:mb-3" id="hub-instruction">
+                Kia ora! Join Pīwakawaka and Aotearoa's native wildlife to discover the 50 essential Information Technology concepts shaping our world from 2026 to 2031!
+            </p>
+
+            <!-- Live Shared Mastery Pill -->
+            <div class="flex items-center justify-center mb-2.5">
+                <span id="hub-mastery-pill" class="inline-flex items-center gap-1.5 bg-sky-50 text-blue-950 border-2 border-sky-300 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold">
+                    ⭐ Mastered: 0 / 50 Concepts
+                </span>
+            </div>
+
+            <!-- Dual Exploration Mode Selector: 10 Balanced Levels (5/Level) OR 6-Domain IT Architecture Stack (50 Concepts) -->
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <button id="mode-tenLevels" aria-pressed="true" class="game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-blue-600 text-white border-blue-700">
+                    💻 10-Level Journey (50 Concepts)
+                </button>
+                <button id="mode-sixDomains" aria-pressed="false" class="game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-blue-50 text-blue-950 border-blue-300 hover:bg-blue-100">
+                    🌐 6-Domain IT Stack (50 Concepts)
+                </button>
+                <button id="btn-unlock-all" aria-pressed="false" class="game-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 bg-amber-100 text-amber-950 border-amber-300 hover:bg-amber-200" title="Toggle unlocking all levels for QA inspection">
+                    🔓 QA: Unlock All Levels
+                </button>
+            </div>
+        </div>
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 relative z-10 w-full max-w-5xl px-3 sm:px-4 shrink-0 pb-16 sm:pb-12"></div>
+    </div>
+
+    <!-- LEVEL PLAY SCREEN -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-24 sm:pt-24 pointer-events-none">
+
+        <!-- Top-Left Back & Mastery Star Bar (Playbook v2.0 Lesson 5 + Tablet-Portrait Safe Cap) -->
+        <div id="top-left-bar" class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 pointer-events-auto max-w-[40%] sm:max-w-[45%] md:max-w-[48%]">
+            <button id="btn-back" aria-label="Return to Journey Map" class="game-btn bg-rose-500 hover:bg-rose-400 text-white rounded-full px-2.5 py-1 sm:px-5 sm:py-2 font-extrabold text-xs sm:text-lg border-2 sm:border-4 border-white whitespace-nowrap shadow-lg">⬅️ Map</button>
+            <div id="level-progress" class="bg-white/95 rounded-2xl sm:rounded-full px-2 sm:px-3.5 py-0.5 sm:py-1.5 flex items-center gap-0.5 sm:gap-1 shadow-lg border-2 border-blue-300 min-h-[26px] sm:min-h-[42px] flex-wrap"></div>
+        </div>
+
+        <!-- Scrollable Level Play Area -->
+        <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start px-3 pt-2 pb-12 sm:p-6 scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-3xl mx-auto">
+                <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2">
+                    <div id="concept-badge" class="bg-blue-950 text-sky-50 text-xs sm:text-sm font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow border border-blue-700 text-center">
+                        Concept #1
+                    </div>
+                    <div id="standard-badge" class="bg-indigo-100 text-indigo-950 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full shadow-sm border border-indigo-300 text-center">
+                        🏛️ OECD / World Bank / United Nations
+                    </div>
+                </div>
+                <div id="instruction-box" role="button" tabindex="0" aria-label="Question prompt. Press Enter or click to hear read aloud." class="speech-bubble bg-white p-4 sm:p-7 rounded-3xl shadow-xl border-4 sm:border-8 border-blue-300 text-center w-full mb-5 sm:mb-7 transition-all duration-300 z-20 cursor-pointer" title="Tap to hear question">
+                    <p id="level-instruction" class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-800 leading-snug serif-heading"></p>
+                </div>
+                <div class="flex items-center justify-center gap-4 sm:gap-8 my-1 sm:my-2">
+                    <div id="level-character" class="z-10 transform scale-90 sm:scale-110 origin-bottom filter drop-shadow-xl"></div>
+                    <div id="level-visual" class="bg-white/95 p-4 sm:p-6 rounded-full shadow-lg border-4 border-blue-200 font-extrabold text-gray-800 text-center flex items-center justify-center min-w-[92px] min-h-[92px] sm:min-w-[120px] sm:min-h-[120px] transition-transform duration-200 animate-pulse-glow"></div>
+                </div>
+            </div>
+
+            <!-- Answer Options Container -->
+            <div id="level-options" class="flex flex-col w-full max-w-3xl gap-3.5 sm:gap-5 shrink-0 mt-3 sm:mt-4 px-1 sm:px-2"></div>
+
+            <!-- Explicit 45svh bottom scroll cushion (Playbook v2.0 Mobile Ergonomics) -->
+            <div id="mobile-scroll-cushion" class="w-full h-[45svh] shrink-0 pointer-events-none flex items-start justify-center pt-6">
+                <span class="text-xs sm:text-sm font-bold text-blue-900/80 bg-white/85 px-4 py-1.5 rounded-full border border-blue-200 shadow-sm">
+                    🌐 Swipe up or down anytime to explore all three technology choices
+                </span>
+            </div>
+        </div>
+
+        <div id="loading-overlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md z-[55] hidden flex-col items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-none">
+            <div class="text-7xl animate-spin mb-6">⚙️</div>
+            <h3 class="text-3xl sm:text-4xl font-bold text-sky-100 bg-blue-950/90 px-8 py-4 rounded-full shadow-2xl border-4 border-sky-400 serif-heading">Preparing Next IT Discovery...</h3>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="modal-success" role="dialog" aria-modal="true" aria-labelledby="success-title" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-8 border-amber-400 text-center max-w-md w-full transform transition-transform duration-200 scale-90" id="success-box">
+            <div class="text-7xl sm:text-8xl mb-4 animate-bounce">🌐</div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-blue-800 mb-3 serif-heading" id="success-title">Ka pai! Digital Explorer!</h2>
+            <p class="text-xl sm:text-2xl font-bold text-slate-700 mb-6" id="success-msg">Information Technology Chapter Complete!</p>
+            <button id="btn-next" class="game-btn bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-2xl sm:text-3xl py-4 px-8 rounded-full border-4 border-white w-full shadow-lg">Next Discovery Map!</button>
+        </div>
+    </div>
+
+    <!-- FINALE MODAL (Playbook v2.0: Flagship Pīwakawaka Lead + Exact X/50 Mastery Guard) -->
+    <div id="modal-finale" role="dialog" aria-modal="true" aria-labelledby="finale-title" class="absolute inset-0 bg-slate-900/80 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-8 border-blue-500 text-center max-w-lg w-full transform transition-transform duration-200 scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 it-blueprint-grid opacity-35 pointer-events-none"></div>
+            <div class="flex flex-col items-center relative z-10 mb-3">
+                <div id="finale-mascot" class="animate-bounce"></div>
+                <div id="finale-trophy" class="text-5xl sm:text-6xl mt-1">🌐💻👑</div>
+            </div>
+            <h2 id="finale-title" class="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-900 to-indigo-700 pt-1.5 pb-0.5 mb-3 relative z-10 serif-heading">Tino Pai Rawa Atu!</h2>
+            <p id="finale-msg" class="text-lg sm:text-xl font-bold text-slate-700 mb-6 relative z-10"></p>
+            <button id="btn-restart" class="game-btn bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xl sm:text-2xl py-4 px-8 rounded-full border-4 border-white w-full shadow-xl relative z-10">Return to Hub</button>
+        </div>
+    </div>
+
+    <!-- EDUCATOR & VOICE SETTINGS MODAL (Playbook v2.0: Verified Aotearoa Pedagogy + Single Female Voice Selector) -->
+    <div id="modal-educator" role="dialog" aria-modal="true" aria-labelledby="educator-title" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-9 rounded-3xl shadow-2xl border-8 border-amber-500 max-w-3xl w-full transform transition-transform duration-200 scale-90 max-h-[90vh] scroll-area" id="educator-box">
+            <h2 id="educator-title" class="text-2xl sm:text-3xl font-bold text-blue-950 mb-4 text-center serif-heading">
+                Educator Notes: 50 Concepts of Information Technology (2026–2031)
+            </h2>
+
+            <!-- Single Continuous Voice Control Panel (Playbook v2.0 Lesson 4) -->
+            <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-4 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-sm sm:text-base font-extrabold text-blue-950">🎙️ Storytime Read-Aloud Voice</span>
+                    <span id="active-voice-badge" class="text-xs sm:text-sm font-bold bg-white text-blue-900 px-3 py-1 rounded-full border border-blue-300">Detecting system voice...</span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                    <label for="voice-select" class="sr-only">Choose Read-Aloud Voice</label>
+                    <select id="voice-select" class="flex-1 bg-white border-2 border-blue-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-600"></select>
+                    <button id="btn-test-voice" data-silent-click="true" type="button" class="game-btn bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm sm:text-base px-4 py-2 rounded-xl border-2 border-white shadow">
+                        🔊 Test Read-Aloud
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-slate-800 space-y-3.5 mb-6 text-sm sm:text-base font-medium leading-relaxed">
+                <p><strong>Pīwakawaka's Special Edition Information Technology Journey (2026–2031)</strong> transforms 50 peer-reviewed Information Technology concepts spanning autonomous AI, next-generation compute, cryptographic trust, global connectivity, modern software engineering, and sustainable digital public infrastructure into a joyful discovery adventure calibrated for <strong>Ages 4–6 Co-Play &amp; Ages 6–9+ Introductory Discovery</strong>.</p>
+                <p><strong>Verified Early-Years Pedagogy:</strong> Grounded in <em>Te Whāriki</em> (New Zealand Ministry of Education, 2017 — Exploration/Mana Aotūroa &amp; Communication/Mana Reo), <em>The New Zealand Curriculum Level 1 / Te Mātaiaho Phase 1</em>, Vygotsky's (1978) guided scaffolding via per-option audio buttons, Paivio's (1986) dual coding, Mayer's (2021) multimedia learning principles, and Sweller et al.'s (2019) cognitive load architecture.</p>
+                <ul class="list-disc pl-6 space-y-2 font-semibold">
+                    <li><strong>Dual Exploration Modes (Shared 50-Concept Mastery):</strong> Switch seamlessly between the <strong>10-Level Journey</strong> (10 balanced chapters × 5 concepts, featuring all 10 modernised native Aotearoa wildlife companions including endemic Kererū) and the <strong>6-Domain IT Stack</strong> (6 core IT pillars totalling 50 concepts: AI &amp; Autonomy, Next-Gen Compute, Cybersecurity &amp; Trust, Hyper-Connected Networking, Software &amp; Data, and DPI/Interfaces/Green IT).</li>
+                    <li><strong>Multilateral &amp; Technical Standards Transparency:</strong> Concept badges map high-level intergovernmental policy frameworks monitored by the <em>OECD</em>, <em>World Bank Group</em>, and <em>United Nations (UN Global Digital Compact, UNESCO, ITU, UNEP, UNIDO, UN CRPD)</em> alongside clearly distinguished technical Standards Development Organisations and consortia (<em>ISO/IEC</em>, <em>ISO 10218</em>, <em>NIST</em>, <em>IEEE</em>, <em>IETF</em>, <em>3GPP</em>, <em>W3C</em>, <em>IEC</em>, <em>JEDEC</em>, <em>OCP</em>, <em>UCIe</em>, <em>OIF</em>, <em>FIDO</em>, <em>C2PA</em>, <em>ETSI</em>, <em>ICPC</em>, <em>CNCF</em>, <em>OpenTelemetry</em>, <em>OpenSSF</em>, <em>SPDX/CycloneDX</em>, and <em>IAEA/IEA</em>), distinguishing certifiable management standards (<em>ISO/IEC 42001</em>) from guidance (<em>ISO/IEC 42005</em>).</li>
+                    <li><strong>Accessible Storytime Audio &amp; Mobile Ergonomics:</strong> Features Storytime Slow pacing (🐢 0.78×, 🐌 0.68×, 🐇 0.90×), decimal-safe sentence chunking, decoupled sound effects and gentle music, WCAG pinch-to-zoom, and native mobile vertical scrolling across portrait and landscape viewports.</li>
+                </ul>
+            </div>
+            <button id="btn-close-educator" class="game-btn bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-xl sm:text-2xl py-3.5 px-8 rounded-full border-4 border-white w-full text-center shadow-lg">Back to Journey</button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Global Game State (Pīwakawaka Launch Standard v2.0 / Gold Master v2.1)
+         * - Tracks mastery across all 50 IT concepts in a shared Set so progress persists across modes.
+         * - Enforces strict === frontier unlocking so QA-skipped runs never permanently unlock skipped chapters.
+         * - Guards async transitions via levelSessionId and tracked transitionTimers.
+         */
+        const GameState = {
+            unlockedByMode: {
+                tenLevels: 1,
+                sixDomains: 1
+            },
+            masteredConcepts: new Set(),
+            isQaUnlocked: false,
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            isTransitioning: false,
+            levelSessionId: 0,
+            transitionTimers: [],
+            journeyMode: 'tenLevels' // 'tenLevels' (10 x 5) or 'sixDomains' (10+8+9+7+8+8 = 50)
+        };
+
+        /**
+         * Speech Pacing Controller (Storytime Slow Default: 0.78x / 0.68x / 0.90x)
+         */
+        const SpeechPacing = {
+            modes: [
+                { rate: 0.78, pauseMs: 400, label: 'Slow', shortLabel: 'Slow', icon: '🐢', title: 'Voice Speed: Storytime Slow (0.78x)' },
+                { rate: 0.68, pauseMs: 500, label: 'Extra Slow', shortLabel: 'X-Slow', icon: '🐌', title: 'Voice Speed: Extra Gentle (0.68x)' },
+                { rate: 0.90, pauseMs: 280, label: 'Normal', shortLabel: 'Norm', icon: '🐇', title: 'Voice Speed: Relaxed Normal (0.90x)' }
+            ],
+            currentIndex: 0,
+            get current() { return this.modes[this.currentIndex]; },
+            cycle() {
+                this.currentIndex = (this.currentIndex + 1) % this.modes.length;
+                return this.current;
+            }
+        };
+
+        /**
+         * Procedural Tone.js Sound Manager (Playbook v2.0: Decoupled SFX & Music + Monotonic getSafeTime())
+         * - Zero external audio URLs.
+         * - SFX toggle (#btn-sfx) is completely independent of Background Music (#btn-music).
+         */
+        const SoundManager = {
+            isMusicPlaying: false,
+            isSfxEnabled: true,
+            initialized: false,
+            lastNoteTime: 0,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+            init() {
+                if (this.initialized || typeof Tone === 'undefined') return;
+                try {
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.01, decay: 0.1, sustain: 0, release: 0.1 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -12;
+
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.05, decay: 0.3, sustain: 0.2, release: 1 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -10;
+
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.05,
+                        octaves: 2,
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.01, decay: 0.3, sustain: 0, release: 0.2 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -8;
+
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.2, decay: 0.3, sustain: 0.2, release: 1 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -25;
+
+                    const melodies = [
+                        [{"time": "0:0:0", "note": "C4", "dur": "4n"}, {"time": "0:1:0", "note": "G4", "dur": "4n"}, {"time": "0:2:0", "note": "E4", "dur": "2n"}],
+                        [{"time": "0:0:0", "note": "D4", "dur": "4n"}, {"time": "0:1:0", "note": "A4", "dur": "4n"}, {"time": "0:2:0", "note": "F4", "dur": "2n"}]
+                    ];
+
+                    this.bgParts = melodies.map(mel => {
+                        const part = new Tone.Part((time, value) => {
+                            try {
+                                this.bgMusic.triggerAttackRelease(value.note, value.dur, time);
+                            } catch (e) {
+                                // Safely ignore minor tab-resume jitter
+                            }
+                        }, mel);
+                        part.loop = true;
+                        part.loopEnd = "1m";
+                        return part;
+                    });
+
+                    Tone.Transport.loop = true;
+                    Tone.Transport.loopEnd = "8m";
+                    this.bgParts[0].start("0m").stop("4m");
+                    this.bgParts[1].start("4m").stop("8m");
+                    Tone.Transport.bpm.value = 90;
+                    this.initialized = true;
+                } catch (err) {
+                    console.warn("Audio init skipped:", err);
+                }
+            },
+            async ensureUnlocked() {
+                if (typeof Tone === 'undefined') return false;
+                try {
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    if (!this.initialized) this.init();
+                    return this.initialized && Tone.context && Tone.context.state === 'running';
+                } catch (err) {
+                    return false;
+                }
+            },
+            getSafeTime() {
+                const now = Tone.now();
+                const safeTime = Math.max(now, this.lastNoteTime + 0.03);
+                this.lastNoteTime = safeTime;
+                return safeTime;
+            },
+            playClick() {
+                if (!this.isSfxEnabled || !this.initialized || typeof Tone === 'undefined' || !Tone.context || Tone.context.state !== 'running') return;
+                try {
+                    this.uiSynth.triggerAttackRelease("A5", "32n", this.getSafeTime());
+                } catch (err) {
+                    // Safely suppress overlapping click scheduling
+                }
+            },
+            playSuccess() {
+                if (!this.isSfxEnabled || !this.initialized || typeof Tone === 'undefined' || !Tone.context || Tone.context.state !== 'running') return;
+                try {
+                    this.fxSynth.triggerAttackRelease(["C4", "E4", "G4", "C5"], "8n", this.getSafeTime());
+                } catch (err) {
+                    console.warn("Success audio skipped:", err);
+                }
+            },
+            playError() {
+                if (!this.isSfxEnabled || !this.initialized || typeof Tone === 'undefined' || !Tone.context || Tone.context.state !== 'running') return;
+                try {
+                    this.errorSynth.triggerAttackRelease("C2", "8n", this.getSafeTime());
+                } catch (err) {
+                    console.warn("Error audio skipped:", err);
+                }
+            },
+            toggleSfx() {
+                this.isSfxEnabled = !this.isSfxEnabled;
+                const btn = document.getElementById('btn-sfx');
+                if (btn) {
+                    btn.textContent = this.isSfxEnabled ? '🔔' : '🔕';
+                    btn.setAttribute('aria-pressed', String(this.isSfxEnabled));
+                    btn.title = this.isSfxEnabled ? 'Sound Effects: On (Tap to mute)' : 'Sound Effects: Muted (Tap to enable)';
+                    if (this.isSfxEnabled) {
+                        btn.classList.replace('bg-slate-500', 'bg-blue-600');
+                        btn.classList.replace('hover:bg-slate-400', 'hover:bg-blue-500');
+                        btn.classList.add('ring-2', 'sm:ring-4', 'ring-amber-300');
+                    } else {
+                        btn.classList.replace('bg-blue-600', 'bg-slate-500');
+                        btn.classList.replace('hover:bg-blue-500', 'hover:bg-slate-400');
+                        btn.classList.remove('ring-2', 'sm:ring-4', 'ring-amber-300');
+                    }
+                }
+            },
+            async toggleMusic() {
+                if (typeof Tone === 'undefined') return;
+                try {
+                    const ready = await this.ensureUnlocked();
+                    if (!ready) return;
+                    const btn = document.getElementById('btn-music');
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        btn.classList.replace('bg-emerald-800', 'bg-emerald-600');
+                        btn.classList.remove('ring-2', 'sm:ring-4', 'ring-amber-300');
+                        btn.setAttribute('aria-pressed', 'false');
+                        this.isMusicPlaying = false;
+                    } else {
+                        Tone.Transport.start();
+                        btn.classList.replace('bg-emerald-600', 'bg-emerald-800');
+                        btn.classList.add('ring-2', 'sm:ring-4', 'ring-amber-300');
+                        btn.setAttribute('aria-pressed', 'true');
+                        this.isMusicPlaying = true;
+                    }
+                } catch (err) {
+                    console.warn("Audio toggle failed:", err);
+                }
+            }
+        };
+
+        /**
+         * Single Continuous Female English Voice Manager (Playbook v2.0 Lesson 4)
+         * Selects a warm female English voice by default and wires the Educator Notes dropdown & badge.
+         */
+        let availableVoices = [];
+        let currentVoice = null;
+
+        function populateVoiceSelector() {
+            const select = document.getElementById('voice-select');
+            const badge = document.getElementById('active-voice-badge');
+            if (!select || !badge) return;
+
+            while (select.firstChild) select.removeChild(select.firstChild);
+
+            if (!availableVoices.length) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = 'System Default English Voice';
+                select.appendChild(opt);
+                badge.textContent = 'Default Browser Voice';
+                return;
+            }
+
+            availableVoices.forEach((voice, idx) => {
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.textContent = `${voice.name} (${voice.lang})`;
+                if (currentVoice && voice.name === currentVoice.name && voice.lang === currentVoice.lang) {
+                    opt.selected = true;
+                }
+                select.appendChild(opt);
+            });
+
+            badge.textContent = currentVoice ? `${currentVoice.name} (${currentVoice.lang})` : 'System Default';
+        }
+
+        function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const allVoices = window.speechSynthesis.getVoices();
+            if (!allVoices.length) return;
+
+            const englishVoices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            availableVoices = englishVoices.length ? englishVoices : allVoices;
+
+            if (currentVoice) {
+                const stillPresent = availableVoices.find(v => v.name === currentVoice.name && v.lang === currentVoice.lang);
+                if (stillPresent) {
+                    currentVoice = stillPresent;
+                    populateVoiceSelector();
+                    return;
+                }
+            }
+
+            const preferredFemaleNames = [
+                'Molly', 'Aria', 'Samantha', 'Karen', 'Hazel', 'Catherine', 'Sonia',
+                'Libby', 'Victoria', 'Tessa', 'Moira', 'Google UK English Female',
+                'Google US English', 'Zira', 'Jenny', 'Natasha', 'Susan', 'Female'
+            ];
+
+            currentVoice = availableVoices.find(v =>
+                preferredFemaleNames.some(name => v.name.toLowerCase().includes(name.toLowerCase()))
+            );
+
+            if (!currentVoice) {
+                currentVoice = availableVoices.find(v => {
+                    const norm = v.lang.replace('_', '-').toLowerCase();
+                    return ['en-nz', 'en-au', 'en-gb', 'en-us'].includes(norm);
+                });
+            }
+            if (!currentVoice) currentVoice = availableVoices[0];
+
+            populateVoiceSelector();
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+            loadVoices();
+        }
+
+        /**
+         * Canonical 50 Concepts of Information Technology (December 2026 – December 2031)
+         * Verified across 6 Core IT Domains (10 + 8 + 9 + 7 + 8 + 8 = 50)
+         * Aligned with OECD, World Bank Group, United Nations (Global Digital Compact, UNESCO, ITU, UNEP, UNIDO),
+         * and clearly distinguished technical SDOs (ISO/IEC, NIST, IEEE, IETF, 3GPP, W3C, IEC, JEDEC, OCP, FIDO, C2PA).
+         */
+        const allConceptsData = [
+            // ================= DOMAIN 1: ARTIFICIAL INTELLIGENCE, AUTONOMY & COGNITIVE SYSTEMS (1–10) =================
+            {
+                conceptNum: 1, domain: 1,
+                title: "Agentic AI & Multi-Agent Orchestration",
+                standard: "OECD AI Principles • UN Global Digital Compact • ISO/IEC 42001",
+                instruction: "How does Agentic AI differ from a simple chatbot when helping teams finish multi-step digital tasks?",
+                visualEmoji: "🤖",
+                options: [
+                    "It plans steps, uses verified software tools, and coordinates helper agents under human rules",
+                    "It only types silly knock-knock jokes while wearing a paper captain hat",
+                    "It unplugs the office router whenever someone asks a tricky question"
+                ],
+                correctAnswer: "It plans steps, uses verified software tools, and coordinates helper agents under human rules",
+                successMsg: "Ka pai! Agentic AI plans multi-step work safely using approved tools and human oversight."
+            },
+            {
+                conceptNum: 2, domain: 1,
+                title: "Small Language Models (SLMs) & On-Device Inference",
+                standard: "OECD Digital Economy • World Bank Digital Inclusion • IEEE",
+                instruction: "Why do phones and laptops run Small Language Models directly on the device instead of distant clouds?",
+                visualEmoji: "📱",
+                options: [
+                    "Compact models answer faster, save energy, work offline, and keep private data right on your device",
+                    "Because giant cloud servers are afraid of tiny pocket telephones",
+                    "So phones can bake warm blueberry muffins inside their charging ports"
+                ],
+                correctAnswer: "Compact models answer faster, save energy, work offline, and keep private data right on your device",
+                successMsg: "Tino pai! Compact on-device SLMs deliver fast, private, and energy-saving intelligence anywhere."
+            },
+            {
+                conceptNum: 3, domain: 1,
+                title: "Large Quantitative Models (LQMs) & Scientific AI",
+                standard: "OECD AI in Science • UNESCO Open Science • IEEE",
+                instruction: "How do Large Quantitative Models help scientists and engineers solve tricky physics and chemistry problems?",
+                visualEmoji: "🧪",
+                options: [
+                    "They model real equations and material behaviour to design better batteries, medicines, and clean alloys",
+                    "They guess laboratory answers by tossing glittery rubber ducks into a bucket",
+                    "They paint bright polka dots on laboratory test tubes to make experiments faster"
+                ],
+                correctAnswer: "They model real equations and material behaviour to design better batteries, medicines, and clean alloys",
+                successMsg: "Awesome! Large Quantitative Models ground AI in real mathematics and physical science."
+            },
+            {
+                conceptNum: 4, domain: 1,
+                title: "Multimodal World Models & Spatial Reasoning",
+                standard: "OECD AI Governance • ISO/IEC AI Standards • IEEE",
+                instruction: "What do Multimodal World Models learn so robots and apps can understand three-dimensional physical space?",
+                visualEmoji: "🧭",
+                options: [
+                    "They combine vision, sound, and physics rules to predict how objects move and interact safely",
+                    "They memorise only cartoon treasure maps drawn on brown paper bags",
+                    "They ask passing seagulls to shout directions through the classroom window"
+                ],
+                correctAnswer: "They combine vision, sound, and physics rules to predict how objects move and interact safely",
+                successMsg: "Spot on! World models help machines understand sight, sound, and real-world motion together."
+            },
+            {
+                conceptNum: 5, domain: 1,
+                title: "Physical AI & Embodied Foundation Robotics",
+                standard: "OECD Robotics & AI • ISO 10218 Safety • United Nations",
+                instruction: "Why do Physical AI robots need embodied learning to move safely alongside people in real workshops?",
+                visualEmoji: "🦾",
+                options: [
+                    "Sensing touch, balance, and surroundings lets robots handle delicate tools smoothly without bumping anyone",
+                    "So workshop robots can enter Saturday morning ballet contests with shiny ribbons",
+                    "Because robots refuse to work unless they wear oversized woollen mittens"
+                ],
+                correctAnswer: "Sensing touch, balance, and surroundings lets robots handle delicate tools smoothly without bumping anyone",
+                successMsg: "Ka pai! Embodied Physical AI blends smart perception with safe, gentle real-world movement."
+            },
+            {
+                conceptNum: 6, domain: 1,
+                title: "Retrieval-Augmented Generation (RAG) & Grounded Memory",
+                standard: "OECD Trustworthy AI • ISO/IEC 42005 Impact Guidance",
+                instruction: "How does Retrieval-Augmented Generation help an AI assistant give more accurate and up-to-date answers?",
+                visualEmoji: "📚",
+                options: [
+                    "It looks up trusted facts from verified libraries first before writing a clear, cited response",
+                    "It invents wild fairy tales whenever it cannot remember a real date",
+                    "It hides library books under a sofa cushion so nobody can check them"
+                ],
+                correctAnswer: "It looks up trusted facts from verified libraries first before writing a clear, cited response",
+                successMsg: "Great! Grounding answers with verified documents cuts guesswork and keeps information fresh."
+            },
+            {
+                conceptNum: 7, domain: 1,
+                title: "Explainable AI (XAI) & Mechanistic Interpretability",
+                standard: "UNESCO AI Ethics • OECD AI Transparency • ISO/IEC",
+                instruction: "Why is Explainable AI so important when doctors or teachers use computer recommendations to help people?",
+                visualEmoji: "🔍",
+                options: [
+                    "Showing clear reasons behind a suggestion lets humans check fairness and trust every important decision",
+                    "Because computers enjoy reading long bedtime mysteries out loud in the waiting room",
+                    "So software can hide its working steps inside a secret invisible ink box"
+                ],
+                correctAnswer: "Showing clear reasons behind a suggestion lets humans check fairness and trust every important decision",
+                successMsg: "Tino pai! Explainable AI keeps human experts informed, accountable, and confident."
+            },
+            {
+                conceptNum: 8, domain: 1,
+                title: "AI Alignment, Red-Teaming & Automated Guardrails",
+                standard: "UN Global Digital Compact • OECD AI Risk • NIST AI RMF",
+                instruction: "Why do safety teams run red-teaming tests and build guardrails around powerful AI systems before launch?",
+                visualEmoji: "🚧",
+                options: [
+                    "Testing for sneaky mistakes early lets engineers add protective rules so AI stays helpful and safe",
+                    "Because every computer server looks smarter when painted bright cherry red",
+                    "So engineers can race toy bumper cars around the office hallway"
+                ],
+                correctAnswer: "Testing for sneaky mistakes early lets engineers add protective rules so AI stays helpful and safe",
+                successMsg: "Yes! Red-teaming and guardrails catch weak spots early to keep AI aligned with human values."
+            },
+            {
+                conceptNum: 9, domain: 1,
+                title: "Synthetic Data Engineering & Privacy-Preserving ML (PPML)",
+                standard: "OECD Data Governance • World Bank Data Trust • ISO/IEC",
+                instruction: "How do synthetic data and privacy-preserving learning help train medical AI without exposing private patient records?",
+                visualEmoji: "🧬",
+                options: [
+                    "Realistic artificial examples and encrypted training protect personal identities while still teaching useful medical patterns",
+                    "By writing everyone's secret home address on a giant roadside billboard",
+                    "By replacing hospital charts with colourful drawings of smiling dinosaurs"
+                ],
+                correctAnswer: "Realistic artificial examples and encrypted training protect personal identities while still teaching useful medical patterns",
+                successMsg: "Awesome! Privacy-preserving learning and synthetic data unlock research while guarding personal dignity."
+            },
+            {
+                conceptNum: 10, domain: 1,
+                title: "AI Governance, Lifecycle Auditing & Assurance",
+                standard: "ISO/IEC 42001 & 42005 • OECD AI Policy • UNESCO",
+                instruction: "Why do organisations run ongoing lifecycle audits on AI systems instead of checking them just once?",
+                visualEmoji: "📋",
+                options: [
+                    "Real-world data changes over time, so regular audits verify accuracy, safety, and fairness continuously",
+                    "Because auditors love collecting shiny paperclips from every computer desk each Friday",
+                    "To make sure the computer screen still matches the colour of the curtains"
+                ],
+                correctAnswer: "Real-world data changes over time, so regular audits verify accuracy, safety, and fairness continuously",
+                successMsg: "Spot on! Continuous governance under standards like ISO/IEC 42001 keeps AI reliable long after launch."
+            },
+
+            // ================= DOMAIN 2: NEXT-GENERATION COMPUTE, HARDWARE & PHYSICAL SYSTEMS (11–18) =================
+            {
+                conceptNum: 11, domain: 2,
+                title: "AI Factories & Rack-Scale Heterogeneous Compute",
+                standard: "OECD Compute Infrastructure • OCP & IEEE Standards",
+                instruction: "What turns a modern data centre into an AI Factory designed for training frontier intelligent systems?",
+                visualEmoji: "🏭",
+                options: [
+                    "Racks of accelerators, high-speed networking, and power systems act together as one unified supercomputer",
+                    "Installing a giant conveyor belt that stamps shiny robots out of marshmallow",
+                    "Filling every server hallway with musical trumpets and flashing disco balls"
+                ],
+                correctAnswer: "Racks of accelerators, high-speed networking, and power systems act together as one unified supercomputer",
+                successMsg: "Ka pai! AI Factories unite chips, fabrics, power, and cooling into one coordinated compute engine."
+            },
+            {
+                conceptNum: 12, domain: 2,
+                title: "Domain-Specific AI Accelerators (NPUs, TPUs & ASICs)",
+                standard: "OECD Semiconductor Policy • IEEE & OCP Hardware",
+                instruction: "Why do modern devices include specialist NPUs and AI accelerators alongside standard central computer processors?",
+                visualEmoji: "🧮",
+                options: [
+                    "Purpose-built math circuits run AI workloads far faster while sipping much less electricity than general chips",
+                    "Because standard processors get lonely and ask for extra silicon pets",
+                    "So laptops can juggle twenty rubber balls during lunch break"
+                ],
+                correctAnswer: "Purpose-built math circuits run AI workloads far faster while sipping much less electricity than general chips",
+                successMsg: "Tino pai! Specialist NPUs, TPUs, and ASICs bring super-efficient AI math from clouds to laptops."
+            },
+            {
+                conceptNum: 13, domain: 2,
+                title: "2.5D/3D Chiplet Packaging & High-Bandwidth Memory (HBM)",
+                standard: "JEDEC & UCIe Standards • OECD Silicon Supply Chains",
+                instruction: "How do 2.5D and 3D chiplet packaging and High-Bandwidth Memory help AI processors think much faster?",
+                visualEmoji: "🧩",
+                options: [
+                    "Placing modular chiplets right beside tall memory towers feeds massive data streams with minimal energy waste",
+                    "By mailing tiny USB sticks across town using carrier pigeons",
+                    "By stacking fluffy waffle biscuits on top of a computer keyboard"
+                ],
+                correctAnswer: "Placing modular chiplets right beside tall memory towers feeds massive data streams with minimal energy waste",
+                successMsg: "Awesome! Advanced chiplet packaging and HBM keep hungry AI processors supplied at blazing speed."
+            },
+            {
+                conceptNum: 14, domain: 2,
+                title: "Silicon Photonics & Co-Packaged Optical Interconnects (CPO)",
+                standard: "ITU Green Networks • IEEE 802.3 & OIF Optical",
+                instruction: "Why are high-speed AI networks shifting from copper wires to silicon photonics and co-packaged optical links?",
+                visualEmoji: "🌈",
+                options: [
+                    "Pulses of laser light carry enormous terabit data streams across racks using far less heat and power",
+                    "Because tiny laser beams project rainbow cartoons onto the server ceiling",
+                    "So computers can shine bright torches to count moths outside at night"
+                ],
+                correctAnswer: "Pulses of laser light carry enormous terabit data streams across racks using far less heat and power",
+                successMsg: "Great! Silicon photonics and co-packaged optics move data at light speed with cool efficiency."
+            },
+            {
+                conceptNum: 15, domain: 2,
+                title: "Direct-to-Chip Liquid & Immersion Thermal Cooling",
+                standard: "UNEP & OECD Green Compute • OCP Liquid Cooling",
+                instruction: "Why do high-power AI server racks use direct liquid cooling instead of relying on air fans alone?",
+                visualEmoji: "💧",
+                options: [
+                    "Coolant flowing past hot chips carries away over 3,000 times more heat per volume than air",
+                    "Because microchips enjoy splashing in bubble baths with little yellow boats",
+                    "To turn quiet server rooms into roaring indoor water parks"
+                ],
+                correctAnswer: "Coolant flowing past hot chips carries away over 3,000 times more heat per volume than air",
+                successMsg: "Ka pai! Direct liquid and immersion cooling tame dense AI racks safely while cutting fan energy."
+            },
+            {
+                conceptNum: 16, domain: 2,
+                title: "Neuromorphic & Event-Driven Computing Architectures",
+                standard: "OECD Bio-Inspired Tech • IEEE Neuromorphic Standards",
+                instruction: "How do brain-inspired neuromorphic chips save battery power inside tiny smart sensors and helper robots?",
+                visualEmoji: "🦋",
+                options: [
+                    "Their circuits fire brief signals only when something changes, resting quietly when nothing happens",
+                    "They grow miniature cabbage leaves on top of the battery pack",
+                    "They play loud drum solos non-stop even inside an empty room"
+                ],
+                correctAnswer: "Their circuits fire brief signals only when something changes, resting quietly when nothing happens",
+                successMsg: "Yes! Event-driven neuromorphic chips mimic biological brains for ultra-low-power edge sensing."
+            },
+            {
+                conceptNum: 17, domain: 2,
+                title: "Fault-Tolerant Quantum Computing (FTQC) & Error Correction (QEC)",
+                standard: "UN Quantum Science • OECD Quantum • ISO/IEC",
+                instruction: "Why does Fault-Tolerant Quantum Computing rely on quantum error correction to solve really big problems?",
+                visualEmoji: "⚛️",
+                options: [
+                    "Grouping physical qubits into protected logical qubits cancels tiny noise errors during long quantum calculations",
+                    "Because quantum machines use giant pink rubber erasers on glass chalkboards",
+                    "So computers can spin like colourful wooden tops across the laboratory floor"
+                ],
+                correctAnswer: "Grouping physical qubits into protected logical qubits cancels tiny noise errors during long quantum calculations",
+                successMsg: "Spot on! Quantum error correction is the key milestone unlocking reliable fault-tolerant quantum computers toward 2031."
+            },
+            {
+                conceptNum: 18, domain: 2,
+                title: "Hybrid Quantum-Classical HPC Workflows",
+                standard: "OECD Frontier Science • IEEE & ISO/IEC HPC",
+                instruction: "How do hybrid quantum-classical workflows team up supercomputers with quantum processors for future scientific breakthroughs?",
+                visualEmoji: "🚀",
+                options: [
+                    "Classical supercomputers handle huge datasets while quantum units tackle specialist chemistry and optimisation puzzles",
+                    "They take turns playing musical chairs around the science laboratory",
+                    "Supercomputers switch themselves off completely whenever a quantum processor enters the building"
+                ],
+                correctAnswer: "Classical supercomputers handle huge datasets while quantum units tackle specialist chemistry and optimisation puzzles",
+                successMsg: "Tino pai! Pairing classical HPC with quantum accelerators gives scientists the best of both worlds."
+            },
+
+            // ================= DOMAIN 3: CYBERSECURITY, CRYPTOGRAPHIC RESILIENCE & DIGITAL TRUST (19–27) =================
+            {
+                conceptNum: 19, domain: 3,
+                title: "Post-Quantum Cryptography (PQC) & Crypto-Agility",
+                standard: "OECD Digital Security • NIST FIPS & IETF PQC • ITU",
+                instruction: "Why are governments and banks upgrading their encryption to Post-Quantum Cryptography well before quantum decryption arrives?",
+                visualEmoji: "🛡️",
+                options: [
+                    "Quantum-resistant maths protects long-term secrets today against attackers who steal data now to unlock later",
+                    "Because bank vaults are being rebuilt out of shiny chocolate coins",
+                    "So passwords can be replaced with secret whistling tunes at cash machines"
+                ],
+                correctAnswer: "Quantum-resistant maths protects long-term secrets today against attackers who steal data now to unlock later",
+                successMsg: "Ka pai! Early PQC migration and crypto-agility safeguard critical secrets for decades ahead."
+            },
+            {
+                conceptNum: 20, domain: 3,
+                title: "Zero Trust Architecture (ZTA) & Continuous Verification",
+                standard: "OECD Cybersecurity • NIST & ISO/IEC 27001",
+                instruction: "What core rule does Zero Trust Architecture follow before letting any user or device access data?",
+                visualEmoji: "🪪",
+                options: [
+                    "Never trust automatically—always verify identity, device health, and minimum permission on every request",
+                    "Leave every digital front door propped wide open with a friendly welcome mat",
+                    "Let anyone enter the server room if they know a funny pirate joke"
+                ],
+                correctAnswer: "Never trust automatically—always verify identity, device health, and minimum permission on every request",
+                successMsg: "Awesome! Never trust, always verify keeps networks resilient even if a single device is compromised."
+            },
+            {
+                conceptNum: 21, domain: 3,
+                title: "Non-Human Identity (NHI) & Machine Credential Governance",
+                standard: "OECD AI Security • IETF & FIDO Identity Standards",
+                instruction: "Why must IT teams carefully manage Non-Human Identities for software bots, APIs, and autonomous AI agents?",
+                visualEmoji: "🔑",
+                options: [
+                    "Machine accounts far outnumber people, so short-lived keys and strict permissions stop stolen tokens from spreading",
+                    "Because software bots demand shiny school photos on plastic lanyards",
+                    "So computer servers can vote on what biscuits to buy for morning tea"
+                ],
+                correctAnswer: "Machine accounts far outnumber people, so short-lived keys and strict permissions stop stolen tokens from spreading",
+                successMsg: "Great! Governing Non-Human Identities is essential in a world packed with automated AI agents."
+            },
+            {
+                conceptNum: 22, domain: 3,
+                title: "Confidential Computing & Hardware Trusted Execution (TEEs)",
+                standard: "UN Global Digital Compact • ISO/IEC 27001 & 42001",
+                instruction: "How do hardware Trusted Execution Environments protect sensitive data even while cloud computers process it?",
+                visualEmoji: "🔐",
+                options: [
+                    "Chip-level encryption seals active data inside a verified silicon vault that even cloud operators cannot view",
+                    "By wrapping the whole server rack in three layers of fluffy tartan blankets",
+                    "By hiding confidential files inside an empty biscuit tin under the desk"
+                ],
+                correctAnswer: "Chip-level encryption seals active data inside a verified silicon vault that even cloud operators cannot view",
+                successMsg: "Spot on! Confidential computing protects sensitive information even while it is actively being calculated."
+            },
+            {
+                conceptNum: 23, domain: 3,
+                title: "Autonomous Cyber Defence & AI-Augmented Threat Hunting",
+                standard: "ITU Global Cybersecurity • OECD Digital Security • ISO/IEC",
+                instruction: "How does Autonomous Cyber Defence help security teams respond quickly to fast-moving digital threats?",
+                visualEmoji: "🚨",
+                options: [
+                    "AI defenders spot unusual behaviour in milliseconds and isolate risky connections while alerting human experts",
+                    "It prints tiny paper stop signs and glues them onto the computer mouse",
+                    "It turns off all the office lights and hopes the hackers go away"
+                ],
+                correctAnswer: "AI defenders spot unusual behaviour in milliseconds and isolate risky connections while alerting human experts",
+                successMsg: "Tino pai! AI-assisted cyber defence matches machine-speed attacks with rapid, human-supervised protection."
+            },
+            {
+                conceptNum: 24, domain: 3,
+                title: "Software & AI Bills of Materials (SBOMs & AIBOMs)",
+                standard: "OECD Supply Security • ISO/IEC 5962 SPDX & CycloneDX",
+                instruction: "Why do software and AI builders publish Bills of Materials listing every component inside their systems?",
+                visualEmoji: "🧾",
+                options: [
+                    "Clear ingredient lists let defenders spot vulnerable code libraries or datasets immediately and patch them fast",
+                    "So programmers can bake a giant birthday cake using the same recipe",
+                    "Because computers refuse to switch on unless they receive a grocery shopping list"
+                ],
+                correctAnswer: "Clear ingredient lists let defenders spot vulnerable code libraries or datasets immediately and patch them fast",
+                successMsg: "Ka pai! SBOMs and AIBOMs bring clear supply-chain transparency to modern software and AI."
+            },
+            {
+                conceptNum: 25, domain: 3,
+                title: "Cryptographic Provenance, Content Credentials (C2PA) & Watermarking",
+                standard: "UNESCO Information Integrity • C2PA & ISO/IEC",
+                instruction: "How do Content Credentials and cryptographic provenance help people tell real photographs from altered media?",
+                visualEmoji: "🏷️",
+                options: [
+                    "Tamper-evident digital signatures record where an image came from and whether AI edited or created it",
+                    "By smelling the computer monitor to see if a photo smells like fresh paint",
+                    "By stamping giant neon cartoons across the middle of every news photograph"
+                ],
+                correctAnswer: "Tamper-evident digital signatures record where an image came from and whether AI edited or created it",
+                successMsg: "Yes! Open Content Credentials help everyone verify authentic journalism and media online."
+            },
+            {
+                conceptNum: 26, domain: 3,
+                title: "Cyber-Physical Systems (CPS) & Critical Infrastructure Security",
+                standard: "World Bank Critical Infrastructure • IEC 62443 • ITU",
+                instruction: "Why is cybersecurity for Cyber-Physical Systems vital across power grids, water plants, and modern transport?",
+                visualEmoji: "⚡",
+                options: [
+                    "Protecting connected sensors and industrial controllers keeps real-world electricity, clean water, and trains running safely",
+                    "So electric trains can play upbeat pop songs through their horn whistles",
+                    "Because water pipes try to send funny text messages to city bridges"
+                ],
+                correctAnswer: "Protecting connected sensors and industrial controllers keeps real-world electricity, clean water, and trains running safely",
+                successMsg: "Awesome! Securing Cyber-Physical Systems protects the essential everyday services communities depend on."
+            },
+            {
+                conceptNum: 27, domain: 3,
+                title: "Privacy-Enhancing Technologies (PETs) & Zero-Knowledge Proofs",
+                standard: "OECD PETs Guidance • World Bank Privacy • ISO/IEC",
+                instruction: "How do zero-knowledge proofs let you verify a fact online without revealing extra private personal details?",
+                visualEmoji: "🕶️",
+                options: [
+                    "Clever cryptography confirms you meet a rule, like age or membership, without sharing your underlying document",
+                    "By whispering your full passport number loudly into a cardboard megaphone",
+                    "By erasing all numbers from the internet every Sunday afternoon"
+                ],
+                correctAnswer: "Clever cryptography confirms you meet a rule, like age or membership, without sharing your underlying document",
+                successMsg: "Great! Zero-knowledge proofs and PETs prove what matters while keeping personal life private."
+            },
+
+            // ================= DOMAIN 4: HYPER-CONNECTED NETWORKING & DISTRIBUTED INFRASTRUCTURE (28–34) =================
+            {
+                conceptNum: 28, domain: 4,
+                title: "5G-Advanced & 6G (IMT-2030) Convergence",
+                standard: "ITU IMT-2030 Framework • 3GPP Mobile Standards",
+                instruction: "How will 5G-Advanced and future 6G networks expand connectivity for smart cities and autonomous machines?",
+                visualEmoji: "📡",
+                options: [
+                    "Ultra-low latency, AI-optimised radio waves, and massive capacity connect vehicles, clinics, and immersive tools seamlessly",
+                    "By stretching giant colourful skipping ropes between every mobile phone tower",
+                    "So mobile phones can teleport warm cheese sandwiches straight through Wi-Fi"
+                ],
+                correctAnswer: "Ultra-low latency, AI-optimised radio waves, and massive capacity connect vehicles, clinics, and immersive tools seamlessly",
+                successMsg: "Tino pai! 5G-Advanced today and 6G IMT-2030 toward 2030–2031 power faster, smarter wireless worlds."
+            },
+            {
+                conceptNum: 29, domain: 4,
+                title: "Integrated Sensing and Communication (ISAC)",
+                standard: "ITU-R Spectrum Norms • 3GPP & IEEE Wireless",
+                instruction: "What clever extra ability does Integrated Sensing and Communication give to future wireless network towers?",
+                visualEmoji: "📶",
+                options: [
+                    "Radio signals carry data while gently sensing movement, traffic, or drones safely without needing cameras everywhere",
+                    "Towers can sniff out which neighbourhood bakery just pulled hot scones from the oven",
+                    "Cell towers learn to juggle umbrellas whenever rain clouds pass overhead"
+                ],
+                correctAnswer: "Radio signals carry data while gently sensing movement, traffic, or drones safely without needing cameras everywhere",
+                successMsg: "Ka pai! Integrated Sensing and Communication turns wireless networks into gentle radar helpers for safety."
+            },
+            {
+                conceptNum: 30, domain: 4,
+                title: "Non-Terrestrial Networks (NTN) & Direct-to-Device LEO Satellites",
+                standard: "ITU Space Connectivity • World Bank Universal Access • 3GPP",
+                instruction: "How do Non-Terrestrial Networks using low-Earth-orbit satellites connect rural farms, ships, and remote island schools?",
+                visualEmoji: "🛰️",
+                options: [
+                    "Orbiting satellites beam reliable signals straight to everyday phones and terminals where ground towers cannot reach",
+                    "By dropping long tangled balls of wool down from the clouds to each house",
+                    "By asking friendly astronauts to shout text messages through tin cans"
+                ],
+                correctAnswer: "Orbiting satellites beam reliable signals straight to everyday phones and terminals where ground towers cannot reach",
+                successMsg: "Awesome! Direct-to-device LEO satellites help close the global connectivity gap across oceans and mountains."
+            },
+            {
+                conceptNum: 31, domain: 4,
+                title: "Cloud-to-Edge Continuum & Sovereign Distributed Cloud",
+                standard: "OECD Cloud Governance • World Bank Digital Infrastructure • ISO/IEC",
+                instruction: "Why do organisations balance computing across sovereign local clouds and nearby edge devices together?",
+                visualEmoji: "☁️",
+                options: [
+                    "Nearby edge nodes give instant responses while sovereign local clouds keep sensitive national data under local laws",
+                    "Because fluffy white clouds refuse to float over computers unless invited nicely",
+                    "So offices can store their umbrellas inside distant mountain caves"
+                ],
+                correctAnswer: "Nearby edge nodes give instant responses while sovereign local clouds keep sensitive national data under local laws",
+                successMsg: "Spot on! A cloud-to-edge continuum pairs lightning-fast local action with trusted national governance."
+            },
+            {
+                conceptNum: 32, domain: 4,
+                title: "Software-Defined Networking (SDN) & Intent-Based Networking",
+                standard: "ITU Telecom Standards • IETF & IEEE Networking",
+                instruction: "How does Intent-Based Software-Defined Networking make managing huge global computer networks faster and safer?",
+                visualEmoji: "🗺️",
+                options: [
+                    "Engineers describe security and speed goals in plain policy, and smart software configures thousands of routers automatically",
+                    "Technicians sprint between cities rewiring plugs by hand every five minutes",
+                    "Routers roll colourful wooden dice to pick which wire carries each message"
+                ],
+                correctAnswer: "Engineers describe security and speed goals in plain policy, and smart software configures thousands of routers automatically",
+                successMsg: "Great! Intent-based networking cuts manual errors and adapts global traffic smoothly in real time."
+            },
+            {
+                conceptNum: 33, domain: 4,
+                title: "Quantum Key Distribution (QKD) & Quantum Networking",
+                standard: "ITU-T Quantum Networks • ISO/IEC & ETSI QKD",
+                instruction: "How does Quantum Key Distribution use single particles of light to spot eavesdroppers on fibre lines?",
+                visualEmoji: "✨",
+                options: [
+                    "Peeking at quantum light particles inevitably disturbs them, alerting both ends immediately if anyone intercepts a key",
+                    "Tiny bells glued to glass cables jingle loudly whenever a message passes",
+                    "Fibre lines turn bright lime green if someone whispers near the wall"
+                ],
+                correctAnswer: "Peeking at quantum light particles inevitably disturbs them, alerting both ends immediately if anyone intercepts a key",
+                successMsg: "Yes! Quantum physics itself gives QKD links a built-in alarm against hidden eavesdropping."
+            },
+            {
+                conceptNum: 34, domain: 4,
+                title: "Subsea Fibre Cable Resilience & Autonomous Routing",
+                standard: "ITU & ICPC Subsea Resilience • World Bank Connectivity",
+                instruction: "Why do island nations like Aotearoa invest in resilient subsea fibre cables and smart backup routing?",
+                visualEmoji: "🌊",
+                options: [
+                    "Undersea cables carry over 95 percent of global internet traffic, so diverse routes keep vital links online",
+                    "So curious dolphins can browse online fish recipes on the ocean floor",
+                    "Because giant undersea cables hold islands together like knitted jumper threads"
+                ],
+                correctAnswer: "Undersea cables carry over 95 percent of global internet traffic, so diverse routes keep vital links online",
+                successMsg: "Ka pai! Diverse subsea fibre corridors and automatic rerouting keep Aotearoa connected to the world."
+            },
+
+            // ================= DOMAIN 5: SOFTWARE ENGINEERING, DATA GOVERNANCE & SYSTEM OPERATIONS (35–42) =================
+            {
+                conceptNum: 35, domain: 5,
+                title: "AI-Native Software Development Lifecycle & Verified Code",
+                standard: "OECD Software & AI • ISO/IEC 12207 & IEEE",
+                instruction: "How do developers keep software safe when using AI coding assistants across the development lifecycle?",
+                visualEmoji: "👩‍💻",
+                options: [
+                    "Human engineers review AI-drafted code with automated tests, security scans, and formal checks before release",
+                    "They publish brand-new apps straight away without reading a single line of code",
+                    "They ask classroom hamsters to press random keys on the keyboard"
+                ],
+                correctAnswer: "Human engineers review AI-drafted code with automated tests, security scans, and formal checks before release",
+                successMsg: "Tino pai! AI accelerates coding, while human judgement and automated verification guarantee safety."
+            },
+            {
+                conceptNum: 36, domain: 5,
+                title: "Platform Engineering & Internal Developer Platforms",
+                standard: "OECD Digital Productivity • ISO/IEC & CNCF Cloud Native",
+                instruction: "Why do large engineering teams build Internal Developer Platforms with ready-made golden paths for apps?",
+                visualEmoji: "🛤️",
+                options: [
+                    "Self-service templates bake in security and reliability so developers spend more time solving user problems",
+                    "So programmers can walk along shiny yellow brick roads to the coffee machine",
+                    "Because every software app must be painted bright metallic gold before launch"
+                ],
+                correctAnswer: "Self-service templates bake in security and reliability so developers spend more time solving user problems",
+                successMsg: "Awesome! Platform engineering removes repetitive friction and builds security into every new app."
+            },
+            {
+                conceptNum: 37, domain: 5,
+                title: "WebAssembly (Wasm) & Portable Sandboxed Execution",
+                standard: "W3C WebAssembly Standard • OECD Open Interoperability",
+                instruction: "Why is WebAssembly so useful for running fast, sandboxed software safely across browsers and edge servers?",
+                visualEmoji: "📦",
+                options: [
+                    "Compact portable modules run at near-native speed inside tight security sandboxes on almost any computer",
+                    "Because it fills every laptop keyboard with real golden beach sand",
+                    "So websites can only load when opened inside a wooden treehouse"
+                ],
+                correctAnswer: "Compact portable modules run at near-native speed inside tight security sandboxes on almost any computer",
+                successMsg: "Great! WebAssembly brings portable, lightweight, and strongly sandboxed speed everywhere."
+            },
+            {
+                conceptNum: 38, domain: 5,
+                title: "Self-Healing Systems, AIOps & Full-Stack Observability",
+                standard: "ISO/IEC Service Reliability • OpenTelemetry & IEEE",
+                instruction: "How do self-healing AIOps platforms and observability tools keep busy online services running smoothly?",
+                visualEmoji: "🩺",
+                options: [
+                    "Live telemetry spots slowdowns early and shifts workloads automatically before users even notice a hiccup",
+                    "They stick colourful adhesive plasters onto blinking server cabinets",
+                    "They switch off every website for a two-hour afternoon nap each day"
+                ],
+                correctAnswer: "Live telemetry spots slowdowns early and shifts workloads automatically before users even notice a hiccup",
+                successMsg: "Ka pai! Full-stack observability and AIOps catch subtle faults early and keep services healthy."
+            },
+            {
+                conceptNum: 39, domain: 5,
+                title: "Data Mesh, Data Fabric & Lakehouse Architectures",
+                standard: "World Bank Data Governance • OECD Data Strategy • ISO/IEC",
+                instruction: "How do Data Mesh and Lakehouse designs help big organisations share trustworthy, well-organised data safely?",
+                visualEmoji: "🏞️",
+                options: [
+                    "Clear domain ownership and shared quality rules turn messy data silos into clean, governed information products",
+                    "By pouring buckets of lake water over paper filing cabinets in the basement",
+                    "By hiding spreadsheets inside locked fishing nets so nobody can find them"
+                ],
+                correctAnswer: "Clear domain ownership and shared quality rules turn messy data silos into clean, governed information products",
+                successMsg: "Spot on! Well-governed Data Mesh and Lakehouse architectures give teams clean, reliable data."
+            },
+            {
+                conceptNum: 40, domain: 5,
+                title: "Semantic Knowledge Graphs & Vector Databases",
+                standard: "W3C Semantic Web • OECD AI Data Interoperability",
+                instruction: "Why do modern AI apps pair vector databases with semantic knowledge graphs to organise information?",
+                visualEmoji: "🕸️",
+                options: [
+                    "Vector search finds similar ideas fast while knowledge graphs verify exact links between real facts",
+                    "So garden spiders have tidy digital webs for catching imaginary flies",
+                    "Because computers prefer reading words stacked inside giant soup bowls"
+                ],
+                correctAnswer: "Vector search finds similar ideas fast while knowledge graphs verify exact links between real facts",
+                successMsg: "Yes! Combining vector similarity with structured knowledge graphs makes AI search sharper and truer."
+            },
+            {
+                conceptNum: 41, domain: 5,
+                title: "Open-Source Software (OSS) Security & Public Goods Maintenance",
+                standard: "UN Digital Public Goods • World Bank & OpenSSF",
+                instruction: "Why do governments and global companies work together to fund and secure shared open-source software?",
+                visualEmoji: "🤝",
+                options: [
+                    "Shared open building blocks power most of the modern internet, so maintaining them protects everyone worldwide",
+                    "Because open-source code is kept inside unlocked cardboard boxes on park benches",
+                    "So every volunteer programmer can receive a giant inflatable rubber flamingo"
+                ],
+                correctAnswer: "Shared open building blocks power most of the modern internet, so maintaining them protects everyone worldwide",
+                successMsg: "Tino pai! Supporting open-source maintainers strengthens the shared digital foundations we all rely on."
+            },
+            {
+                conceptNum: 42, domain: 5,
+                title: "Digital Twins & Real-Time Physics Simulation",
+                standard: "ISO/IEC Digital Twin Standards • UNIDO Industry 4.0",
+                instruction: "How does a real-time Digital Twin help engineers test bridges, wind farms, or factories safely?",
+                visualEmoji: "🏗️",
+                options: [
+                    "Live sensor data powers a virtual copy so teams simulate storms or upgrades safely before acting",
+                    "By building two identical cardboard bridges side by side on the living room rug",
+                    "So factory machines can dress up in matching striped pyjamas on Fridays"
+                ],
+                correctAnswer: "Live sensor data powers a virtual copy so teams simulate storms or upgrades safely before acting",
+                successMsg: "Awesome! Real-time Digital Twins let engineers test big ideas safely before touching the real world."
+            },
+
+            // ================= DOMAIN 6: DIGITAL PUBLIC INFRASTRUCTURE, HCI, SUSTAINABILITY & SOVEREIGNTY (43–50) =================
+            {
+                conceptNum: 43, domain: 6,
+                title: "Digital Public Infrastructure (DPI): Verifiable ID & Instant Payments",
+                standard: "World Bank ID4D • UN Global Digital Compact • OECD",
+                instruction: "How does Digital Public Infrastructure like verifiable ID and instant payments help communities thrive fairly?",
+                visualEmoji: "🏛️",
+                options: [
+                    "Open, inclusive digital rails let families and small businesses access public services and payments safely",
+                    "By replacing town pavements with glowing trampoline tiles for bouncing to school",
+                    "So only giant castles on mountaintops are allowed to use online banking"
+                ],
+                correctAnswer: "Open, inclusive digital rails let families and small businesses access public services and payments safely",
+                successMsg: "Ka pai! Inclusive Digital Public Infrastructure empowers every citizen and local business safely."
+            },
+            {
+                conceptNum: 44, domain: 6,
+                title: "Spatial Computing, Extended Reality (XR) & Multimodal Interfaces",
+                standard: "UNESCO Accessible Tech • W3C WebXR & IEEE",
+                instruction: "How do Spatial Computing and multimodal interfaces let people interact with computers more naturally?",
+                visualEmoji: "🥽",
+                options: [
+                    "Blending voice, gestures, and lightweight 3D visuals lets doctors, students, and designers explore ideas hands-free",
+                    "By making every computer keyboard float twelve metres above the classroom ceiling",
+                    "So computers only respond when someone dances in a circle with a kazoo"
+                ],
+                correctAnswer: "Blending voice, gestures, and lightweight 3D visuals lets doctors, students, and designers explore ideas hands-free",
+                successMsg: "Great! Spatial computing and voice-gesture interfaces make learning and design natural and vivid."
+            },
+            {
+                conceptNum: 45, domain: 6,
+                title: "Non-Invasive Brain-Computer Interfaces (BCIs) & Neurotechnology",
+                standard: "UNESCO Neurotechnology Ethics • OECD Responsible Neurotech",
+                instruction: "Why do global ethics guides stress privacy and consent for non-invasive Brain-Computer Interfaces?",
+                visualEmoji: "🧠",
+                options: [
+                    "Neural signals are deeply personal, so assistive headsets must protect mental privacy and always require consent",
+                    "Because smart headbands might accidentally reveal everyone's favourite ice-cream flavour to pigeons",
+                    "So bicycles can steer themselves using magnetic hats filled with jellybeans"
+                ],
+                correctAnswer: "Neural signals are deeply personal, so assistive headsets must protect mental privacy and always require consent",
+                successMsg: "Spot on! Strong neurotechnology ethics ensure assistive BCIs empower people while guarding mental privacy."
+            },
+            {
+                conceptNum: 46, domain: 6,
+                title: "Algorithmic Fairness, Inclusive Accessibility & Universal Design",
+                standard: "UN CRPD Accessibility • W3C WCAG 2.2 • UNESCO",
+                instruction: "Why must every digital app follow universal accessibility and algorithmic fairness rules from day one?",
+                visualEmoji: "♿",
+                options: [
+                    "Inclusive design ensures people of all abilities, languages, and backgrounds enjoy fair, barrier-free digital tools",
+                    "Because websites only work properly when written in tiny light-grey text",
+                    "So digital tools can hide their buttons behind secret maze doors"
+                ],
+                correctAnswer: "Inclusive design ensures people of all abilities, languages, and backgrounds enjoy fair, barrier-free digital tools",
+                successMsg: "Tino pai! Universal accessibility and algorithmic fairness make technology welcoming for everyone."
+            },
+            {
+                conceptNum: 47, domain: 6,
+                title: "Data Free Flow with Trust (DFFT) & SovereignTech Portability",
+                standard: "OECD DFFT Framework • World Bank Cross-Border Data",
+                instruction: "How does Data Free Flow with Trust let countries share data safely while respecting local laws?",
+                visualEmoji: "🌍",
+                options: [
+                    "Trusted international rules and portable open cloud standards protect privacy while supporting global science and trade",
+                    "By sealing floppy discs inside glass bottles and floating them across oceans",
+                    "By making every country lock its computers inside giant caves forever"
+                ],
+                correctAnswer: "Trusted international rules and portable open cloud standards protect privacy while supporting global science and trade",
+                successMsg: "Awesome! Data Free Flow with Trust balances open global cooperation with local privacy and sovereignty."
+            },
+            {
+                conceptNum: 48, domain: 6,
+                title: "Green IT, Carbon-Aware Scheduling & Water Usage Effectiveness (WUE)",
+                standard: "UNESCO AI for Environment Toolkit • UNEP • ISO/IEC 30134",
+                instruction: "How do carbon-aware scheduling and water efficiency metrics make modern Green IT data centres cleaner?",
+                visualEmoji: "🌿",
+                options: [
+                    "Shifting heavy computing to clean-energy hours and tracking cooling water shrinks both carbon and river footprints",
+                    "By painting every metal server rack bright grass green with a roller brush",
+                    "By planting tiny potted cactuses inside hot laptop battery compartments"
+                ],
+                correctAnswer: "Shifting heavy computing to clean-energy hours and tracking cooling water shrinks both carbon and river footprints",
+                successMsg: "Ka pai! Carbon-aware scheduling and WUE stewardship keep digital growth gentle on our planet."
+            },
+            {
+                conceptNum: 49, domain: 6,
+                title: "Clean Baseload Energy for Data Centres (Renewables, Grids & SMRs)",
+                standard: "World Bank Clean Energy • OECD Net-Zero • IAEA/IEA Norms",
+                instruction: "Why are future data centres pairing renewable wind and solar power with reliable clean baseload energy?",
+                visualEmoji: "☀️",
+                options: [
+                    "Combining renewables, grid batteries, geothermal, and emerging clean baseload keeps vital cloud systems running 24/7 cleanly",
+                    "Because data centres power their computers by asking hamsters to run on tiny wheels",
+                    "So server buildings can switch off completely whenever clouds drift past the sun"
+                ],
+                correctAnswer: "Combining renewables, grid batteries, geothermal, and emerging clean baseload keeps vital cloud systems running 24/7 cleanly",
+                successMsg: "Yes! Clean 24/7 energy mixes pair wind and solar with firm zero-carbon baseload for sustainable IT."
+            },
+            {
+                conceptNum: 50, domain: 6,
+                title: "Circular Hardware Economy, Right to Repair & E-Waste Recovery",
+                standard: "UN ITU E-Waste Monitor • UNEP Circular Economy • OECD",
+                instruction: "How do circular hardware design, right to repair, and smart recycling reduce global electronic waste?",
+                visualEmoji: "♻️",
+                options: [
+                    "Easy-to-fix modular devices last much longer and return precious gold, copper, and rare minerals back into production",
+                    "By burying old tablet computers in the garden hoping shiny laptop trees sprout",
+                    "By throwing away a whole computer every time a single battery runs flat"
+                ],
+                correctAnswer: "Easy-to-fix modular devices last much longer and return precious gold, copper, and rare minerals back into production",
+                successMsg: "Mīharo! Modular repairable tech and circular recycling protect Earth's resources for future generations!"
+            }
+        ];
+
+        /**
+         * Dual Journey Mode Blueprints (Both cover all 50 concepts 1..50 with zero overlap)
+         * - 10-Level Journey: 10 chapters x 5 concepts, featuring all 10 modernised native wildlife companions.
+         * - 6-Domain IT Stack: 6 core IT domains (10+8+9+7+8+8 = 50), mirroring Stage 1 research.
+         */
+        const tenLevelDefinitions = [
+            { id: 1, title: "Smart Helpers & World Models", icon: "🤖", subject: "Domain I-A • Concepts 1–5", characterId: "svg-piwakawaka", range: [1, 5] },
+            { id: 2, title: "Grounded & Trustworthy AI", icon: "📚", subject: "Domain I-B • Concepts 6–10", characterId: "svg-kiwi", range: [6, 10] },
+            { id: 3, title: "AI Factories, Light & Cooling", icon: "🏭", subject: "Domain II-A • Concepts 11–15", characterId: "svg-kea", range: [11, 15] },
+            { id: 4, title: "Quantum Leaps & Safe Codes", icon: "⚛️", subject: "Domains II–III • Concepts 16–20", characterId: "svg-tui", range: [16, 20] },
+            { id: 5, title: "Vaults, Shields & Truth Tags", icon: "🔐", subject: "Domain III-B • Concepts 21–25", characterId: "svg-ruru", range: [21, 25] },
+            { id: 6, title: "Safe Cities & Sky Networks", icon: "🛰️", subject: "Domains III–IV • Concepts 26–30", characterId: "svg-takahe", range: [26, 30] },
+            { id: 7, title: "Smart Clouds & Ocean Cables", icon: "🌊", subject: "Domains IV–V • Concepts 31–35", characterId: "svg-kereru", range: [31, 35] },
+            { id: 8, title: "Portable Code & Knowledge Maps", icon: "📦", subject: "Domain V-B • Concepts 36–40", characterId: "svg-whio", range: [36, 40] },
+            { id: 9, title: "Digital Twins & Open Interfaces", icon: "🥽", subject: "Domains V–VI • Concepts 41–45", characterId: "svg-kekeno", range: [41, 45] },
+            { id: 10, title: "Fair, Clean & Circular IT", icon: "♻️", subject: "Domain VI-B • Concepts 46–50", characterId: "svg-kakapo", range: [46, 50] }
+        ];
+
+        const sixDomainDefinitions = [
+            { id: 1, title: "Domain I: AI, Autonomy & Cognitive Systems", icon: "🤖", subject: "Concepts 1–10 (10 Nodes)", characterId: "svg-piwakawaka", domain: 1 },
+            { id: 2, title: "Domain II: Next-Gen Compute & Hardware", icon: "🏭", subject: "Concepts 11–18 (8 Nodes)", characterId: "svg-kiwi", domain: 2 },
+            { id: 3, title: "Domain III: Cybersecurity & Digital Trust", icon: "🔐", subject: "Concepts 19–27 (9 Nodes)", characterId: "svg-kea", domain: 3 },
+            { id: 4, title: "Domain IV: Hyper-Connected Networking", icon: "🛰️", subject: "Concepts 28–34 (7 Nodes)", characterId: "svg-tui", domain: 4 },
+            { id: 5, title: "Domain V: Software, Data & Operations", icon: "📦", subject: "Concepts 35–42 (8 Nodes)", characterId: "svg-kereru", domain: 5 },
+            { id: 6, title: "Domain VI: DPI, Interfaces & Green IT", icon: "🌿", subject: "Concepts 43–50 (8 Nodes)", characterId: "svg-kakapo", domain: 6 }
+        ];
+
+        /**
+         * Returns the list of levels for a given mode ('tenLevels' or 'sixDomains').
+         */
+        function getLevelsForMode(mode) {
+            if (mode === 'sixDomains') {
+                return sixDomainDefinitions.map((def, idx) => ({
+                    ...def,
+                    displayNumber: idx + 1,
+                    questions: allConceptsData.filter(c => c.domain === def.domain)
+                }));
+            }
+            return tenLevelDefinitions.map((def, idx) => ({
+                ...def,
+                displayNumber: idx + 1,
+                questions: allConceptsData.filter(c => c.conceptNum >= def.range[0] && c.conceptNum <= def.range[1])
+            }));
+        }
+
+        function getActiveLevels() {
+            return getLevelsForMode(GameState.journeyMode);
+        }
+
+        /**
+         * Cross-Mode Frontier Synchronisation (Gold Master v2.1):
+         * Advances a mode's sequential frontier only when ALL concepts in the current frontier chapter
+         * are genuinely mastered in GameState.masteredConcepts—honouring shared dual-mode mastery
+         * while preserving strict sequential safety against QA-skipped runs.
+         */
+        function syncCrossModeFrontiers() {
+            ['tenLevels', 'sixDomains'].forEach((mode) => {
+                const levels = getLevelsForMode(mode);
+                while (GameState.unlockedByMode[mode] < levels.length) {
+                    const frontierLevel = levels[GameState.unlockedByMode[mode] - 1];
+                    const allFrontierMastered = frontierLevel.questions.every(q => GameState.masteredConcepts.has(q.conceptNum));
+                    if (allFrontierMastered) {
+                        GameState.unlockedByMode[mode]++;
+                    } else {
+                        break;
+                    }
+                }
+            });
+        }
+
+        /**
+         * Unbiased Fisher-Yates Array Shuffle (Playbook v2.0 Phase 4)
+         */
+        function shuffleArray(items) {
+            const arr = [...items];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        /**
+         * Helper: Clone an SVG template safely into a container with ZERO innerHTML usage.
+         */
+        function mountTemplateSvg(containerEl, templateId) {
+            if (!containerEl) return;
+            while (containerEl.firstChild) containerEl.removeChild(containerEl.firstChild);
+            const tpl = document.getElementById(templateId);
+            if (tpl && tpl.content) {
+                containerEl.appendChild(tpl.content.cloneNode(true));
+            }
+        }
+
+        /**
+         * Hardened 5-Pass Speech Sanitiser (Playbook v2.0 Lesson 4 — Adapted for IT 2026–2031):
+         * Pass 1: Numeric ranges & IT notation (2026–2031, 2.5D/3D, 24/7, 5G-Advanced).
+         * Pass 2: Unicode-lookaround (?<![\p{L}\p{N}]) Te Reo Māori smooth English translations (zero unmapped macrons).
+         * Pass 3: Abbreviations & Information Technology acronym expansions (longest-key-first, case-safe).
+         * Pass 4: Hardened a/an indefinite article agreement guard after expansions.
+         * Pass 5: Dash normalisation, Unicode-safe decorative quote removal, and NFD macron fallback strip.
+         */
+        function sanitizeForSpeech(text) {
+            if (!text) return "";
+            let safeText = String(text);
+
+            // Pass 1: Normalise numeric/unit en-dash ranges and IT notation
+            safeText = safeText.replace(/(\d+[A-Za-z%]*)\s*–\s*(\d+[A-Za-z%]*)/g, "$1 to $2");
+            safeText = safeText.replace(/\b(\d{4})-(\d{4})\b/g, "$1 to $2");
+            safeText = safeText.replace(/\b24\/7\b/g, "twenty-four seven");
+            safeText = safeText.replace(/\b2\.5D\/3D\b/g, "two point five D and three-D");
+            safeText = safeText.replace(/\b5G-Advanced\b/g, "5-G Advanced");
+
+            // Pass 2: Case-insensitive Unicode-lookaround Te Reo Māori smooth English translations
+            const teReoDictionary = {
+                "Tino Pai Rawa Atu": "Excellent work",
+                "Pīwakawaka's": "Fantail bird's",
+                "Pīwakawaka": "Fantail bird",
+                "Mana Aotūroa": "Exploration",
+                "Te Mātaiaho": "Te Mataiaho",
+                "Te Whāriki": "Te Whariki",
+                "Aotearoa's": "New Zealand's",
+                "Aotearoa": "New Zealand",
+                "Tino pai": "Very good",
+                "Mana Reo": "Communication",
+                "Kia ora": "Hello",
+                "Ka pai": "Good job",
+                "Mīharo": "Amazing",
+                "Kākāpō": "Night parrot",
+                "Takahē": "Takahe bird",
+                "Kererū": "Wood pigeon",
+                "Whānau": "Family",
+                "Kekeno": "New Zealand fur seal",
+                "Tūī": "Tui bird"
+            };
+
+            const sortedTeReo = Object.entries(teReoDictionary).sort((a, b) => b[0].length - a[0].length);
+            for (const [key, value] of sortedTeReo) {
+                const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                safeText = safeText.replace(
+                    new RegExp(`(?<![\\p{L}\\p{N}])(${escapedKey})(?![\\p{L}\\p{N}])`, "giu"),
+                    value
+                );
+            }
+
+            // Pass 3: Abbreviations + Information Technology Acronym Lexicon (sorted longest-key-first, case-sensitive)
+            const abbrAndItDictionary = {
+                "ISO/IEC 42001": "I-S-O, I-E-C, 42001",
+                "ISO/IEC 42005": "I-S-O, I-E-C, 42005",
+                "ISO/IEC 27001": "I-S-O, I-E-C, 27001",
+                "ISO/IEC 30134": "I-S-O, I-E-C, 30134",
+                "ISO/IEC 12207": "I-S-O, I-E-C, 12207",
+                "ISO/IEC 5962": "I-S-O, I-E-C, 5962",
+                "ISO/IEC": "I-S-O, I-E-C",
+                "NIST AI RMF": "Nist AI R-M-F",
+                "NIST FIPS": "Nist Fips",
+                "IEEE 802.3": "I-triple-E 802 point 3",
+                "IEC 62443": "I-E-C 62443",
+                "ISO 10218": "I-S-O 10218",
+                "WCAG 2.2": "W-C-A-G 2 point 2",
+                "IMT-2030": "I-M-T 2030",
+                "ITU-R": "I-T-U R",
+                "ITU-T": "I-T-U T",
+                "UNESCO": "U-nes-co",
+                "UNIDO": "U-nee-do",
+                "OpenSSF": "Open S-S-F",
+                "SovereignTech": "Sovereign Tech",
+                "CycloneDX": "Cyclone D-X",
+                "IAEA/IEA": "I-A-E-A and I-E-A",
+                "JEDEC": "Jeh-deck",
+                "AIBOMs": "A-I-B-O-M's",
+                "SBOMs": "S-B-O-M's",
+                "AIBOM": "A-I-B-O-M",
+                "SBOM": "S-B-O-M",
+                "AIOps": "A-I Ops",
+                "WebXR": "Web X-R",
+                "ASICs": "A-S-I-C's",
+                "SLMs": "S-L-M's",
+                "LQMs": "L-Q-M's",
+                "NPUs": "N-P-U's",
+                "TPUs": "T-P-U's",
+                "TEEs": "T-E-E's",
+                "PETs": "P-E-T's",
+                "BCIs": "B-C-I's",
+                "SMRs": "S-M-R's",
+                "APIs": "A-P-I's",
+                "PPML": "P-P-M-L",
+                "FTQC": "F-T-Q-C",
+                "ISAC": "I-S-A-C",
+                "ID4D": "I-D for D",
+                "C2PA": "C-2-P-A",
+                "FIDO": "Fy-do",
+                "3GPP": "3-G-P-P",
+                "Wasm": "Wazz-um",
+                "ETSI": "E-T-S-I",
+                "SPDX": "S-P-D-X",
+                "CNCF": "C-N-C-F",
+                "ICPC": "I-C-P-C",
+                "CRPD": "C-R-P-D",
+                "DFFT": "D-F-F-T",
+                "OECD": "O-E-C-D",
+                "IEEE": "I-triple-E",
+                "IETF": "I-E-T-F",
+                "UNEP": "U-N-E-P",
+                "NIST": "Nist",
+                "UCIe": "U-C-I-E",
+                "IAEA": "I-A-E-A",
+                "Para.": "Paragraph",
+                "Mt.": "Mount",
+                "U.S.": "United States",
+                "200G": "200 gigabit",
+                "400G": "400 gigabit",
+                "800G": "800 gigabit",
+                "1.6T": "1.6 terabit",
+                "2.5D": "two point five D",
+                "ASIC": "A-S-I-C",
+                "SLM": "S-L-M",
+                "LQM": "L-Q-M",
+                "RAG": "Rag",
+                "XAI": "X-A-I",
+                "NPU": "N-P-U",
+                "TPU": "T-P-U",
+                "HBM": "H-B-M",
+                "CPO": "C-P-O",
+                "QEC": "Q-E-C",
+                "HPC": "H-P-C",
+                "PQC": "P-Q-C",
+                "ZTA": "Z-T-A",
+                "NHI": "N-H-I",
+                "TEE": "T-E-E",
+                "CPS": "C-P-S",
+                "PET": "P-E-T",
+                "NTN": "N-T-N",
+                "LEO": "low-Earth-orbit",
+                "SDN": "S-D-N",
+                "QKD": "Q-K-D",
+                "OSS": "O-S-S",
+                "DPI": "D-P-I",
+                "HCI": "H-C-I",
+                "BCI": "B-C-I",
+                "WUE": "W-U-E",
+                "SMR": "S-M-R",
+                "API": "A-P-I",
+                "W3C": "W-3-C",
+                "OCP": "O-C-P",
+                "OIF": "O-I-F",
+                "IEC": "I-E-C",
+                "ITU": "I-T-U",
+                "IEA": "I-E-A",
+                "USB": "U-S-B",
+                "EU": "European Union",
+                "UK": "United Kingdom",
+                "UN": "United Nations",
+                "XR": "X-R",
+                "IT": "I-T",
+                "ID": "I-D",
+                "ML": "M-L",
+                "5G": "5-G",
+                "6G": "6-G",
+                "3D": "three-D",
+                "2D": "two-D"
+            };
+
+            const sortedTech = Object.entries(abbrAndItDictionary).sort((a, b) => b[0].length - a[0].length);
+            for (const [key, value] of sortedTech) {
+                const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const needsRightBoundary = /[\p{L}\p{N}]$/u.test(key);
+                const pattern = needsRightBoundary
+                    ? `(?<![\\p{L}\\p{N}])(${escapedKey})(?![\\p{L}\\p{N}])`
+                    : `(?<![\\p{L}\\p{N}])(${escapedKey})`;
+                safeText = safeText.replace(new RegExp(pattern, "gu"), value);
+            }
+
+            // Pass 4: Hardened a/an indefinite article guard (supports capital A and lowercase a while preserving acronym case)
+            safeText = safeText.replace(/\b([Aa]n)\s+(United|European|Universal|U-nes-co|U-nee-do|U-C-I-E|U-S-B|one\b)/g, (m, art, word) => {
+                return (art[0] === 'A' ? 'A ' : 'a ') + word;
+            });
+            safeText = safeText.replace(/\b([Aa])\s+([AEFHILMNORSX]-|O-E-C-D|A-S-I-C|A-I|F-T-Q-C|H-B-M|H-P-C|I-E-C|I-S-O|I-T|I-D|L-Q-M|M-L|N-P-U|N-H-I|N-T-N|O-S-S|S-L-M|S-D-N|S-M-R|X-R|X-A-I|AI\b)/g, (m, art, word) => {
+                return (art === 'A' ? 'An ' : 'an ') + word;
+            });
+
+            // Pass 5: Normalise em/en-dashes and strip decorative wrapping single quotes while preserving contractions/possessives
+            safeText = safeText.replace(/\s*[—–]\s*/g, ", ");
+            safeText = safeText.replace(/(?<![\p{L}\p{N}])'([^']+)'(?![\p{L}\p{N}])/gu, "$1");
+
+            // Fallback macron strip safety net (guarantees zero unmapped macrons reach TTS)
+            safeText = safeText.normalize('NFD').replace(/[\u0304]/g, '').normalize('NFC');
+
+            return safeText.replace(/\s{2,}/g, ' ').trim();
+        }
+
+        /**
+         * Decimal-Safe Sentence Chunker (Playbook v2.0 Phase 3)
+         * Protects decimal numbers (2.5D, 2.2, 1.6T, 4.0) from artificial mid-number pauses.
+         */
+        function splitIntoSpeechChunks(cleanText) {
+            if (!cleanText) return [];
+            const rawChunks = cleanText.match(/(?:[^.!?]|\.(?=\d))+(?:[.!?]+|$)/g) || [cleanText];
+            return rawChunks.map(c => c.trim()).filter(Boolean);
+        }
+
+        let activeUtterance = null;
+        let activeSpeechSourceKey = null;
+        let speechTimeout = null;
+        let speechFallbackTimer = null;
+        let currentSpeechSession = 0;
+
+        function clearTtsHighlights() {
+            document.querySelectorAll('.tts-active').forEach(el => el.classList.remove('tts-active'));
+        }
+
+        function stopSpeech() {
+            currentSpeechSession++;
+            activeSpeechSourceKey = null;
+            if (speechTimeout) {
+                clearTimeout(speechTimeout);
+                speechTimeout = null;
+            }
+            if (speechFallbackTimer) {
+                clearTimeout(speechFallbackTimer);
+                speechFallbackTimer = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            clearTtsHighlights();
+            activeUtterance = null;
+        }
+
+        /**
+         * Unified Toggle Speech Handler (Playbook v2.0 Lesson 4)
+         * Clicking an already-speaking Listen button cleanly stops narration; clicking another starts it immediately.
+         */
+        function toggleSpeak(text, sourceKey, highlightEl = null) {
+            if (activeSpeechSourceKey && activeSpeechSourceKey === sourceKey) {
+                stopSpeech();
+                return;
+            }
+            speak(text, null, highlightEl, sourceKey);
+        }
+
+        function speak(text, onEndCallback = null, highlightEl = null, sourceKey = null) {
+            if (!('speechSynthesis' in window)) {
+                if (typeof onEndCallback === 'function') setTimeout(onEndCallback, 1200);
+                return;
+            }
+
+            stopSpeech();
+            const sessionId = currentSpeechSession;
+            activeSpeechSourceKey = sourceKey;
+
+            speechTimeout = setTimeout(() => {
+                if (sessionId !== currentSpeechSession) return;
+                if (!currentVoice) loadVoices();
+
+                if (window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                }
+
+                const cleanText = sanitizeForSpeech(text);
+                const chunks = splitIntoSpeechChunks(cleanText);
+                const pacing = SpeechPacing.current;
+                let callbackFired = false;
+
+                const targetBox = highlightEl === false
+                    ? null
+                    : (highlightEl || (GameState.currentScreen === 'level' ? document.getElementById('instruction-box') : null));
+
+                const finishAll = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (speechFallbackTimer) {
+                        clearTimeout(speechFallbackTimer);
+                        speechFallbackTimer = null;
+                    }
+                    clearTtsHighlights();
+                    activeUtterance = null;
+                    activeSpeechSourceKey = null;
+                    if (!callbackFired && typeof onEndCallback === 'function') {
+                        callbackFired = true;
+                        onEndCallback();
+                    }
+                };
+
+                // Safety fallback timer ensures .tts-active and callbacks never stick if browser drops utterance.onend
+                const wordCount = cleanText.split(/\s+/).length;
+                const msPerWord = Math.round(520 / pacing.rate);
+                const totalPauseMs = Math.max(0, chunks.length - 1) * pacing.pauseMs;
+                const extraBufferMs = typeof onEndCallback === 'function' ? 1000 : 2500;
+                const estimatedDurationMs = Math.max(2600, wordCount * msPerWord + totalPauseMs + extraBufferMs);
+                speechFallbackTimer = setTimeout(finishAll, estimatedDurationMs);
+
+                let chunkIndex = 0;
+                const speakNextChunk = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (chunkIndex >= chunks.length) {
+                        finishAll();
+                        return;
+                    }
+
+                    const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+                    activeUtterance = utterance;
+                    if (currentVoice) utterance.voice = currentVoice;
+
+                    utterance.rate = pacing.rate;
+                    utterance.pitch = 1.03;
+
+                    if (targetBox && chunkIndex === 0) {
+                        utterance.onstart = () => {
+                            if (sessionId === currentSpeechSession) targetBox.classList.add('tts-active');
+                        };
+                    }
+
+                    utterance.onend = () => {
+                        if (sessionId !== currentSpeechSession) return;
+                        chunkIndex++;
+                        if (chunkIndex < chunks.length) {
+                            speechTimeout = setTimeout(speakNextChunk, pacing.pauseMs);
+                        } else {
+                            finishAll();
+                        }
+                    };
+
+                    utterance.onerror = () => {
+                        if (sessionId !== currentSpeechSession) return;
+                        finishAll();
+                    };
+
+                    window.speechSynthesis.speak(utterance);
+                };
+
+                speakNextChunk();
+            }, 45);
+        }
+
+        /**
+         * Deterministic Transition & Overlay Cleanup (Playbook v2.0)
+         */
+        function scheduleTransitionTimer(fn, delayMs) {
+            const id = setTimeout(() => {
+                GameState.transitionTimers = GameState.transitionTimers.filter(t => t !== id);
+                fn();
+            }, delayMs);
+            GameState.transitionTimers.push(id);
+            return id;
+        }
+
+        function clearPendingTimers() {
+            GameState.transitionTimers.forEach(id => clearTimeout(id));
+            GameState.transitionTimers = [];
+            const loader = document.getElementById('loading-overlay');
+            if (loader) {
+                loader.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+                loader.classList.remove('flex', 'pointer-events-auto');
+            }
+        }
+
+        function hideAllModals() {
+            ['modal-success', 'modal-finale', 'modal-educator'].forEach(id => {
+                document.getElementById(id)?.classList.add('hidden');
+            });
+            ['success-box', 'finale-box', 'educator-box'].forEach(id => {
+                document.getElementById(id)?.classList.add('scale-90');
+            });
+        }
+
+        function returnToHub() {
+            GameState.levelSessionId++;
+            GameState.currentScreen = 'hub';
+            GameState.isTransitioning = false;
+            clearPendingTimers();
+            hideAllModals();
+            stopSpeech();
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            renderHub();
+        }
+
+        function burstDigitalConfetti(x, y) {
+            const symbols = ['🌐', '💻', '🛰️', '🔐', '✨', '⚡', '🌟'];
+            for (let i = 0; i < 24; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle text-4xl drop-shadow-md';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 80 + Math.random() * 160;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 360}deg`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 900);
+            }
+        }
+
+        function updateModeButtons() {
+            const btnTen = document.getElementById('mode-tenLevels');
+            const btnSix = document.getElementById('mode-sixDomains');
+            if (GameState.journeyMode === 'tenLevels') {
+                btnTen.className = "game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-blue-600 text-white border-blue-700";
+                btnSix.className = "game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-blue-50 text-blue-950 border-blue-300 hover:bg-blue-100";
+                btnTen.setAttribute('aria-pressed', 'true');
+                btnSix.setAttribute('aria-pressed', 'false');
+            } else {
+                btnSix.className = "game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-blue-600 text-white border-blue-700";
+                btnTen.className = "game-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all bg-blue-50 text-blue-950 border-blue-300 hover:bg-blue-100";
+                btnSix.setAttribute('aria-pressed', 'true');
+                btnTen.setAttribute('aria-pressed', 'false');
+            }
+
+            const unlockBtn = document.getElementById('btn-unlock-all');
+            if (unlockBtn) {
+                unlockBtn.textContent = GameState.isQaUnlocked ? '🔒 QA: Reset Locks' : '🔓 QA: Unlock All Levels';
+                unlockBtn.setAttribute('aria-pressed', String(GameState.isQaUnlocked));
+            }
+
+            const masteryPill = document.getElementById('hub-mastery-pill');
+            if (masteryPill) {
+                masteryPill.textContent = `⭐ Mastered: ${GameState.masteredConcepts.size} / 50 Concepts`;
+            }
+        }
+
+        /**
+         * Renders the Hub map cards strictly via DOM createElement & textContent (ZERO innerHTML).
+         */
+        function renderHub() {
+            syncCrossModeFrontiers();
+            updateModeButtons();
+            const container = document.getElementById('map-nodes');
+            while (container.firstChild) container.removeChild(container.firstChild);
+
+            const activeLevels = getActiveLevels();
+            const unlocked = GameState.isQaUnlocked ? 99 : GameState.unlockedByMode[GameState.journeyMode];
+
+            activeLevels.forEach((level) => {
+                const isLocked = level.displayNumber > unlocked;
+                const masteredInLevel = level.questions.filter(q => GameState.masteredConcepts.has(q.conceptNum)).length;
+                const isComplete = masteredInLevel === level.questions.length;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `game-btn p-4 sm:p-6 rounded-3xl border-4 border-white text-left flex items-center gap-3.5 sm:gap-5 w-full ${isLocked ? 'bg-slate-200 level-locked text-slate-400' : (isComplete ? 'bg-emerald-50 hover:bg-emerald-100 shadow-lg' : 'bg-white hover:bg-sky-50 shadow-lg')}`;
+
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'text-4xl sm:text-6xl drop-shadow-md shrink-0';
+                iconDiv.textContent = isLocked ? '🔒' : level.icon;
+
+                const textCol = document.createElement('div');
+                textCol.className = 'flex-1 min-w-0';
+
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'font-bold text-lg sm:text-2xl text-slate-800 truncate serif-heading';
+                titleDiv.textContent = `${level.displayNumber}. ${level.title}`;
+
+                const subDiv = document.createElement('div');
+                subDiv.className = `text-xs sm:text-sm font-extrabold uppercase tracking-wider mt-0.5 ${isLocked ? 'text-slate-400' : 'text-blue-700'}`;
+                subDiv.textContent = isLocked
+                    ? 'Locked'
+                    : `${level.subject} • ⭐ ${masteredInLevel}/${level.questions.length}`;
+
+                textCol.appendChild(titleDiv);
+                textCol.appendChild(subDiv);
+                btn.appendChild(iconDiv);
+                btn.appendChild(textCol);
+
+                if (!isLocked) btn.onclick = () => loadLevel(level);
+                container.appendChild(btn);
+            });
+        }
+
+        /**
+         * Renders mastery-driven progress stars (Playbook v2.0 Lesson 6 + Tablet-Portrait Safe):
+         * - Stars light up strictly when GameState.masteredConcepts.has(q.conceptNum).
+         * - Extended layers (>5 nodes) show compact ⭐ X/N across phones and portrait tablets,
+         *   revealing individual mini-stars at lg (>=1024px) so 768px headers never wrap.
+         */
+        function renderLevelProgress(level) {
+            const progressContainer = document.getElementById('level-progress');
+            while (progressContainer.firstChild) progressContainer.removeChild(progressContainer.firstChild);
+
+            const masteredInLevel = level.questions.filter(q => GameState.masteredConcepts.has(q.conceptNum)).length;
+            const isExtendedLayer = level.questions.length > 5;
+
+            if (isExtendedLayer) {
+                const counter = document.createElement('span');
+                counter.className = 'text-xs sm:text-sm font-extrabold text-blue-950 lg:pr-1 whitespace-nowrap';
+                counter.textContent = `⭐ ${masteredInLevel}/${level.questions.length}`;
+                progressContainer.appendChild(counter);
+
+                level.questions.forEach((q) => {
+                    const isMastered = GameState.masteredConcepts.has(q.conceptNum);
+                    const dot = document.createElement('span');
+                    dot.textContent = '⭐';
+                    dot.className = `hidden lg:inline text-xs xl:text-base drop-shadow-sm ${isMastered ? 'star-filled text-amber-400' : 'star-empty text-slate-300'}`;
+                    progressContainer.appendChild(dot);
+                });
+            } else {
+                level.questions.forEach((q) => {
+                    const isMastered = GameState.masteredConcepts.has(q.conceptNum);
+                    const star = document.createElement('span');
+                    star.textContent = '⭐';
+                    star.className = `text-xs sm:text-xl drop-shadow-sm ${isMastered ? 'star-filled text-amber-400' : 'star-empty text-slate-300'}`;
+                    progressContainer.appendChild(star);
+                });
+            }
+        }
+
+        /**
+         * Loads a level or advances to the next concept strictly via zero-innerHTML DOM construction.
+         */
+        function loadLevel(level, isNextQuestion = false) {
+            clearPendingTimers();
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.isTransitioning = false;
+
+            if (!isNextQuestion) {
+                GameState.levelSessionId++;
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+
+            renderLevelProgress(level);
+
+            document.getElementById('concept-badge').textContent = `Concept #${currentQ.conceptNum} • ${currentQ.title}`;
+            document.getElementById('standard-badge').textContent = `🏛️ ${currentQ.standard}`;
+            document.getElementById('level-instruction').textContent = currentQ.instruction;
+            document.getElementById('level-visual').textContent = currentQ.visualEmoji;
+
+            const charEl = document.getElementById('level-character');
+            mountTemplateSvg(charEl, level.characterId);
+            charEl.className = 'z-10 transform scale-90 sm:scale-110 origin-bottom filter drop-shadow-xl animate-float';
+
+            const optionsContainer = document.getElementById('level-options');
+            while (optionsContainer.firstChild) optionsContainer.removeChild(optionsContainer.firstChild);
+
+            const shuffledOptions = shuffleArray(currentQ.options);
+
+            const colors = [
+                'bg-sky-50 border-sky-300 text-slate-900',
+                'bg-indigo-50 border-indigo-300 text-slate-900',
+                'bg-amber-50 border-amber-300 text-slate-900'
+            ];
+
+            shuffledOptions.forEach((opt, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
+                const baseBtnClass = `option-answer-btn game-btn ${colors[idx % colors.length]} hover:brightness-95 font-extrabold text-base sm:text-xl md:text-2xl py-3.5 px-3.5 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 h-auto min-h-[76px] sm:min-h-[90px] whitespace-normal break-words leading-snug flex items-center justify-center text-center shadow-lg relative overflow-hidden`;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = baseBtnClass;
+                btn.dataset.baseClass = baseBtnClass;
+
+                const span = document.createElement('span');
+                span.className = 'relative z-10';
+                span.textContent = opt;
+                btn.appendChild(span);
+                btn.onclick = () => checkAnswer(opt, level, btn);
+
+                const ttsOptionBtn = document.createElement('button');
+                ttsOptionBtn.type = 'button';
+                ttsOptionBtn.dataset.silentClick = 'true';
+                ttsOptionBtn.className = 'option-tts-btn game-btn bg-blue-100 hover:bg-blue-200 border-blue-300 text-blue-950 rounded-3xl border-4 px-3.5 sm:px-5 flex items-center justify-center text-xl sm:text-2xl shadow-lg shrink-0';
+                ttsOptionBtn.title = 'Listen to this answer (tap again to stop)';
+                ttsOptionBtn.setAttribute('aria-label', 'Listen to option: ' + opt);
+                ttsOptionBtn.textContent = '🔊';
+                ttsOptionBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    if (GameState.isTransitioning) return;
+                    toggleSpeak(opt, `opt-${currentQ.conceptNum}-${idx}`, btn);
+                };
+
+                row.appendChild(btn);
+                row.appendChild(ttsOptionBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            document.getElementById('level-playarea').scrollTop = 0;
+            speak(currentQ.instruction, null, document.getElementById('instruction-box'), `prompt-${currentQ.conceptNum}`);
+        }
+
+        function checkAnswer(selected, level, btnElement) {
+            if (GameState.isTransitioning) return;
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allBtns = document.getElementById('level-options').querySelectorAll('.option-answer-btn, .option-tts-btn');
+            const activeLevels = getActiveLevels();
+            const activeSession = GameState.levelSessionId;
+
+            if (selected === currentQ.correctAnswer) {
+                GameState.isTransitioning = true;
+                GameState.masteredConcepts.add(currentQ.conceptNum);
+                renderLevelProgress(level);
+                SoundManager.playSuccess();
+
+                allBtns.forEach(b => {
+                    if (b._errorTimer) {
+                        clearTimeout(b._errorTimer);
+                        b._errorTimer = null;
+                    }
+                    b.disabled = true;
+                });
+
+                btnElement.className = "option-answer-btn game-btn bg-emerald-600 border-emerald-700 text-white font-extrabold text-base sm:text-xl md:text-2xl py-3.5 px-3.5 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 scale-[1.02] h-auto min-h-[76px] sm:min-h-[90px] whitespace-normal break-words leading-snug flex items-center justify-center text-center z-10 transition-transform duration-300 shadow-2xl";
+
+                const rect = btnElement.getBoundingClientRect();
+                burstDigitalConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                charEl.classList.add('animate-bounce-fast');
+
+                speak(currentQ.successMsg, () => {
+                    if (GameState.currentScreen !== 'level' || GameState.levelSessionId !== activeSession) return;
+
+                    if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                        const loader = document.getElementById('loading-overlay');
+                        loader.classList.remove('hidden', 'pointer-events-none');
+                        loader.classList.add('flex', 'pointer-events-auto');
+                        scheduleTransitionTimer(() => {
+                            if (GameState.levelSessionId !== activeSession) return;
+                            loader.classList.remove('opacity-0');
+                        }, 15);
+
+                        scheduleTransitionTimer(() => {
+                            if (GameState.currentScreen !== 'level' || GameState.levelSessionId !== activeSession) return;
+                            GameState.currentQuestionIndex++;
+                            loadLevel(level, true);
+                        }, 850);
+                    } else {
+                        GameState.isTransitioning = false;
+
+                        // Playbook v2.0 Lesson 6: Strict === frontier unlock (QA skips never permanently unlock skipped chapters)
+                        if (level.displayNumber === GameState.unlockedByMode[GameState.journeyMode] && level.displayNumber < activeLevels.length) {
+                            GameState.unlockedByMode[GameState.journeyMode] = level.displayNumber + 1;
+                        }
+                        syncCrossModeFrontiers();
+
+                        if (level.displayNumber === activeLevels.length) {
+                            const totalMastered = GameState.masteredConcepts.size;
+                            const finaleTitle = document.getElementById('finale-title');
+                            const finaleMsg = document.getElementById('finale-msg');
+                            const finaleTrophy = document.getElementById('finale-trophy');
+                            const restartBtn = document.getElementById('btn-restart');
+
+                            mountTemplateSvg(document.getElementById('finale-mascot'), 'svg-piwakawaka');
+
+                            // Playbook v2.0 Finale X/50 Mastery Guard
+                            if (totalMastered === 50) {
+                                finaleTitle.textContent = 'Tino Pai Rawa Atu!';
+                                finaleTrophy.textContent = '🌐💻👑';
+                                finaleMsg.textContent = `You mastered all 50 / 50 Information Technology Concepts for 2026 to 2031! You are a Grand Explorer of Connected Digital Futures!`;
+                                restartBtn.textContent = 'Start New IT Journey';
+                                restartBtn.dataset.resetAll = 'true';
+                                speak("Tino Pai Rawa Atu! You mastered all 50 concepts of Information Technology!", null, false);
+                            } else {
+                                finaleTitle.textContent = 'Ka Pai! Final Chapter Complete!';
+                                finaleTrophy.textContent = '🌐⭐🗺️';
+                                finaleMsg.textContent = `You finished the final chapter and have mastered ${totalMastered} / 50 concepts so far. Return to the map to complete the remaining ${50 - totalMastered} concepts for full 50 / 50 mastery!`;
+                                restartBtn.textContent = 'Back to Map to Finish All 50';
+                                restartBtn.dataset.resetAll = 'false';
+                                speak(`Ka pai! You finished this chapter and mastered ${totalMastered} out of 50 concepts so far. Head back to the map to master the rest!`, null, false);
+                            }
+
+                            const modal = document.getElementById('modal-finale');
+                            modal.classList.remove('hidden');
+                            requestAnimationFrame(() => {
+                                document.getElementById('finale-box').classList.remove('scale-90');
+                                restartBtn.focus();
+                            });
+                        } else {
+                            document.getElementById('success-msg').textContent = `${level.title} Mastered! (${GameState.masteredConcepts.size}/50 Total Concepts)`;
+                            const modal = document.getElementById('modal-success');
+                            modal.classList.remove('hidden');
+                            requestAnimationFrame(() => {
+                                document.getElementById('success-box').classList.remove('scale-90');
+                                document.getElementById('btn-next')?.focus();
+                            });
+                            speak("Ka pai! Chapter complete!", null, false);
+                        }
+                    }
+                }, btnElement, `success-${currentQ.conceptNum}`);
+            } else {
+                SoundManager.playError();
+
+                if (btnElement._errorTimer) {
+                    clearTimeout(btnElement._errorTimer);
+                }
+                const stableBaseClass = btnElement.dataset.baseClass || btnElement.className.replace(/\btts-active\b/g, '').trim();
+                btnElement.className = "option-answer-btn game-btn bg-rose-500 border-rose-600 text-white font-extrabold text-base sm:text-xl md:text-2xl py-3.5 px-3.5 sm:py-5 sm:px-7 rounded-3xl border-4 flex-1 h-auto min-h-[76px] sm:min-h-[90px] whitespace-normal break-words leading-snug flex items-center justify-center text-center shadow-lg";
+
+                btnElement._errorTimer = setTimeout(() => {
+                    const hadTtsGlow = btnElement.classList.contains('tts-active');
+                    btnElement.className = hadTtsGlow ? `${stableBaseClass} tts-active` : stableBaseClass;
+                    btnElement._errorTimer = null;
+                }, 650);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                setTimeout(() => {
+                    charEl.classList.remove('error-shake');
+                    charEl.classList.add('animate-float');
+                }, 400);
+
+                speak("Not quite! Let's look closely at the technology clue and try again. " + currentQ.instruction, null, document.getElementById('instruction-box'), `retry-${currentQ.conceptNum}`);
+            }
+        }
+
+        /**
+         * Adapted Automated 9-Phase (Phases 0–8) QA Self-Diagnostic Audit (Playbook v2.0 / Gold Master v2.1)
+         * Verifies every structural, pedagogical, linguistic, audio, mobile, and security gate on load.
+         */
+        function runQaSelfCheck() {
+            const issues = [];
+
+            // PHASE 0: Single-File Purity, lang="en-NZ", DOM Uniqueness & Nesting
+            if (document.documentElement.lang !== 'en-NZ') {
+                issues.push(`Phase 0: Expected lang="en-NZ", found "${document.documentElement.lang}"`);
+            }
+            const idCounts = new Map();
+            document.querySelectorAll('[id]').forEach((el) => {
+                idCounts.set(el.id, (idCounts.get(el.id) || 0) + 1);
+            });
+            idCounts.forEach((count, id) => {
+                if (count > 1) issues.push(`Phase 0: Duplicate DOM id detected #${id} (${count})`);
+            });
+            const screenLevel = document.getElementById('screen-level');
+            const playArea = document.getElementById('level-playarea');
+            if (!screenLevel || !playArea || !screenLevel.contains(playArea)) {
+                issues.push('Phase 0: #level-playarea must be nested inside #screen-level');
+            }
+
+            // PHASE 1: Identity, Demographic Badge, Flagship Lead & 10 Modernised Native Wildlife SVGs (Zero <defs>, Kererū replacing Huntaway)
+            if (!document.getElementById('demographic-badge')) {
+                issues.push('Phase 1: Missing front-page #demographic-badge on Hub');
+            }
+            const expectedWildlife = [
+                'svg-piwakawaka', 'svg-kiwi', 'svg-kea', 'svg-tui', 'svg-ruru',
+                'svg-takahe', 'svg-kereru', 'svg-whio', 'svg-kekeno', 'svg-kakapo'
+            ];
+            expectedWildlife.forEach((tplId) => {
+                const tpl = document.getElementById(tplId);
+                if (!tpl) {
+                    issues.push(`Phase 1: Missing wildlife SVG template #${tplId}`);
+                } else if (tpl.content.querySelector('defs')) {
+                    issues.push(`Phase 1: Forbidden <defs> found inside #${tplId}`);
+                }
+            });
+            if (document.getElementById('svg-huntaway')) {
+                issues.push('Phase 1: Legacy #svg-huntaway must be replaced by endemic #svg-kereru');
+            }
+            const usedTenLevelCast = new Set(tenLevelDefinitions.map(d => d.characterId));
+            if (
+                usedTenLevelCast.size !== 10 ||
+                tenLevelDefinitions[0].characterId !== 'svg-piwakawaka' ||
+                sixDomainDefinitions[0].characterId !== 'svg-piwakawaka'
+            ) {
+                issues.push('Phase 1: Flagship Pīwakawaka lead or full 10-companion cast coverage mismatch');
+            }
+
+            // PHASE 2: Macron-Safe Typography (Lora 700 + Inter, No Fraunces), Gradient Padding & Zero Unmapped Macrons in Speech
+            const fontLinks = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).map(l => l.href).join(' ');
+            if (fontLinks.includes('Fraunces') || !fontLinks.includes('Lora') || !fontLinks.includes('Inter')) {
+                issues.push('Phase 2: Must load Lora + Inter and retire Fraunces');
+            }
+            document.querySelectorAll('.bg-clip-text').forEach((heading, idx) => {
+                if (!heading.className.includes('pt-1.5') || !heading.className.includes('pb-0.5')) {
+                    issues.push(`Phase 2: Gradient heading #${idx + 1} missing pt-1.5 pb-0.5 macron clearance`);
+                }
+            });
+            const teReoTest = sanitizeForSpeech("Kia ora Pīwakawaka, Tūī, Takahē, Kererū, Kākāpō, Aotearoa, Whānau, Mīharo, Te Whāriki, Te Mātaiaho!");
+            if (/[āēīōūĀĒĪŌŪ]/.test(teReoTest) || !teReoTest.includes('New Zealand') || !teReoTest.includes('Fantail bird') || !teReoTest.includes('Wood pigeon')) {
+                issues.push(`Phase 2: Unmapped macron or translation failure in speech sanitiser: "${teReoTest}"`);
+            }
+
+            // PHASE 3: Storytime Slow Audio (0.78x), Decimal-Safe Chunking, Abbreviations, IT Acronyms, a/an Guard & Decoupled Tone.js
+            if (SpeechPacing.current.rate !== 0.78) {
+                issues.push(`Phase 3: Expected Storytime Slow default 0.78, found ${SpeechPacing.current.rate}`);
+            }
+            const decimalTest = splitIntoSpeechChunks(sanitizeForSpeech("WCAG 2.2, 2.5D bridges, 1.6T links, and 99.5% uptime work smoothly."));
+            if (decimalTest.length !== 1) {
+                issues.push(`Phase 3: Decimal sentence-chunking broke into ${decimalTest.length} chunks`);
+            }
+            const abbrTest = sanitizeForSpeech("Para. 12 at Mt. Eden in the U.S. uses a IT hub, a OECD guide, an European Union rule, it works on 5G-Advanced, IMT-2030, SLMs, LQMs, FTQC, PQC, C2PA, Wasm, AIOps, SBOMs, AIBOMs, SPDX, CycloneDX, ISAC, ETSI, SovereignTech, DFFT, WUE, IAEA/IEA, UN norms under review, and 2026–2031 standards.");
+            if (
+                !abbrTest.includes('Paragraph 12') ||
+                !abbrTest.includes('Mount Eden') ||
+                !abbrTest.includes('United States') ||
+                !abbrTest.includes('an I-T hub') ||
+                !abbrTest.includes('an O-E-C-D guide') ||
+                !abbrTest.includes('a European Union rule') ||
+                !abbrTest.includes('it works on 5-G Advanced') ||
+                !abbrTest.includes('I-M-T 2030') ||
+                !abbrTest.includes("S-L-M's") ||
+                !abbrTest.includes("L-Q-M's") ||
+                !abbrTest.includes('F-T-Q-C') ||
+                !abbrTest.includes('P-Q-C') ||
+                !abbrTest.includes('C-2-P-A') ||
+                !abbrTest.includes('Wazz-um') ||
+                !abbrTest.includes('A-I Ops') ||
+                !abbrTest.includes("S-B-O-M's") ||
+                !abbrTest.includes("A-I-B-O-M's") ||
+                !abbrTest.includes('S-P-D-X') ||
+                !abbrTest.includes('Cyclone D-X') ||
+                !abbrTest.includes('I-S-A-C') ||
+                !abbrTest.includes('E-T-S-I') ||
+                !abbrTest.includes('Sovereign Tech') ||
+                !abbrTest.includes('D-F-F-T') ||
+                !abbrTest.includes('W-U-E') ||
+                !abbrTest.includes('I-A-E-A and I-E-A') ||
+                !abbrTest.includes('United Nations norms under review') ||
+                !abbrTest.includes('2026 to 2031')
+            ) {
+                issues.push(`Phase 3: Abbreviation / IT acronym / a-an / case-guard regression: "${abbrTest}"`);
+            }
+            const btnSfx = document.getElementById('btn-sfx');
+            const btnMusic = document.getElementById('btn-music');
+            if (!btnSfx || !btnMusic || btnSfx.dataset.silentClick !== 'true' || btnMusic.dataset.silentClick !== 'true') {
+                issues.push('Phase 3: Missing decoupled #btn-sfx or #btn-music controls with data-silent-click="true"');
+            }
+
+            // PHASE 4: 50/50 Curriculum Parity, 10–18 Word Prompt Calibration, NZ English, Expanded World Bank Labels & Dual Modes
+            if (allConceptsData.length !== 50) {
+                issues.push(`Phase 4: Expected 50 concepts, found ${allConceptsData.length}`);
+            }
+            const seenNums = new Set();
+            const usSpellingPattern = /\b(optimization|optimized|optimize|harmonization|standardization|characterization|modeling|nanometer|micrometer|color|favorite|center|centers|organization|organizations|organized|organize|memorize|minimize|modernize|vapor|aluminum|utilization|specialty|behavior|defense|fiber|analyze|visualize|recognize|judgment|flavor|neighborhood|pajamas|meters|sanitizer|sanitization)\b/i;
+            allConceptsData.forEach((c, idx) => {
+                if (c.conceptNum !== idx + 1) issues.push(`Phase 4: Concept sequence break at index ${idx} (#${c.conceptNum})`);
+                if (seenNums.has(c.conceptNum)) issues.push(`Phase 4: Duplicate conceptNum ${c.conceptNum}`);
+                seenNums.add(c.conceptNum);
+                if (!Array.isArray(c.options) || c.options.length !== 3) issues.push(`Phase 4: Concept #${c.conceptNum} must have 3 options`);
+                if (!c.options.includes(c.correctAnswer)) issues.push(`Phase 4: Concept #${c.conceptNum} correctAnswer mismatch`);
+                if (/\bWB\b/.test(c.standard)) issues.push(`Phase 4: Shorthand "WB" found in Concept #${c.conceptNum} standard; expand to "World Bank"`);
+                const promptWordCount = c.instruction.trim().split(/\s+/).length;
+                if (promptWordCount < 10 || promptWordCount > 18) {
+                    issues.push(`Phase 4: Concept #${c.conceptNum} prompt length (${promptWordCount} words) outside 10–18 word Tier B calibration`);
+                }
+                const combinedCopy = [c.title, c.instruction, c.successMsg, ...c.options].join(' ');
+                if (usSpellingPattern.test(combinedCopy)) {
+                    issues.push(`Phase 4: US English spelling detected in Concept #${c.conceptNum}: "${combinedCopy.match(usSpellingPattern)[0]}"`);
+                }
+            });
+            const tenTotal = tenLevelDefinitions.reduce((acc, d) => acc + allConceptsData.filter(c => c.conceptNum >= d.range[0] && c.conceptNum <= d.range[1]).length, 0);
+            const sixDomainCounts = sixDomainDefinitions.map(d => allConceptsData.filter(c => c.domain === d.domain).length);
+            const sixTotal = sixDomainCounts.reduce((acc, n) => acc + n, 0);
+            if (tenTotal !== 50 || sixTotal !== 50 || sixDomainCounts.join(',') !== '10,8,9,7,8,8') {
+                issues.push(`Phase 4: Dual mode coverage mismatch (10-Level=${tenTotal}, 6-Domain=${sixTotal} [${sixDomainCounts.join('+')}])`);
+            }
+
+            // PHASE 5: Educator Modal, Pedagogy/SDO Citation Parity, Voice Controls & ARIA Accessibility
+            const educatorText = document.getElementById('modal-educator')?.textContent || '';
+            const requiredEducatorRefs = [
+                'Te Whāriki', 'Te Mātaiaho', 'Vygotsky', 'Paivio', 'Mayer', 'Sweller',
+                'UN CRPD', 'UCIe', 'OIF', 'ETSI', 'ICPC', 'CNCF', 'OpenTelemetry', 'OpenSSF', 'CycloneDX', 'IAEA/IEA'
+            ];
+            requiredEducatorRefs.forEach((ref) => {
+                if (!educatorText.includes(ref)) {
+                    issues.push(`Phase 5: Educator Notes missing citation parity for "${ref}"`);
+                }
+            });
+            if (!document.getElementById('voice-select') || !document.getElementById('active-voice-badge') || !document.getElementById('btn-test-voice')) {
+                issues.push('Phase 5: Missing Educator voice selector, active badge, or test button');
+            }
+            ['modal-success', 'modal-finale', 'modal-educator'].forEach((modalId) => {
+                const m = document.getElementById(modalId);
+                if (!m || m.getAttribute('role') !== 'dialog' || m.getAttribute('aria-modal') !== 'true') {
+                    issues.push(`Phase 5: Modal #${modalId} missing ARIA dialog attributes`);
+                }
+            });
+
+            // PHASE 6: WCAG Pinch-to-Zoom, 5-Control Header & 320px Clearance + 45svh Cushion
+            const viewportContent = document.querySelector('meta[name="viewport"]')?.getAttribute('content') || '';
+            if (!viewportContent.includes('maximum-scale=5.0') || !viewportContent.includes('user-scalable=yes')) {
+                issues.push('Phase 6: WCAG pinch-to-zoom viewport parameters missing');
+            }
+            const topControlCount = document.getElementById('top-controls')?.querySelectorAll('button').length || 0;
+            const leftBarClass = document.getElementById('top-left-bar')?.className || '';
+            if (topControlCount !== 5 || !leftBarClass.includes('max-w-[40%]')) {
+                issues.push(`Phase 6: Expected 5 top-right controls (found ${topControlCount}) and max-w-[40%] left cap`);
+            }
+            if (!document.getElementById('mobile-scroll-cushion')?.className.includes('h-[45svh]')) {
+                issues.push('Phase 6: Missing h-[45svh] mobile scroll cushion');
+            }
+
+            // PHASE 7 & 8: Zero-innerHTML Security, HTTPS-Only CDNs, Mastery Set & Lifecycle Integrity
+            if (
+                renderHub.toString().includes('innerHTML') ||
+                loadLevel.toString().includes('innerHTML') ||
+                renderLevelProgress.toString().includes('innerHTML') ||
+                mountTemplateSvg.toString().includes('innerHTML')
+            ) {
+                issues.push('Phase 7: Forbidden innerHTML detected in dynamic DOM renderers');
+            }
+            const externalScripts = Array.from(document.querySelectorAll('script[src]')).map(s => s.src);
+            if (externalScripts.some(src => !src.startsWith('https://'))) {
+                issues.push('Phase 7: Non-HTTPS external script detected');
+            }
+            if (
+                !(GameState.masteredConcepts instanceof Set) ||
+                !Array.isArray(GameState.transitionTimers) ||
+                typeof syncCrossModeFrontiers !== 'function' ||
+                typeof toggleSpeak !== 'function'
+            ) {
+                issues.push('Phase 8: GameState lifecycle/mastery/audio helper structures missing');
+            }
+
+            if (issues.length === 0) {
+                console.info("[QA PASS --- Phases 0--8] Pīwakawaka's Special Edition Information Technology Journey (2026–2031) Gold Master v2.1 — All 9 Phases Verified.");
+            } else {
+                console.error("[QA FAIL] Issues detected:", issues);
+            }
+        }
+
+        window.onload = () => {
+            // Mount flagship Pīwakawaka SVG into Hub banner
+            mountTemplateSvg(document.getElementById('hub-mascot'), 'svg-piwakawaka');
+
+            // Silently unlock Web Audio SFX context on first user gesture without auto-starting music
+            const unlockOnce = () => {
+                SoundManager.ensureUnlocked();
+                document.removeEventListener('pointerdown', unlockOnce);
+                document.removeEventListener('keydown', unlockOnce);
+            };
+            document.addEventListener('pointerdown', unlockOnce, { passive: true });
+            document.addEventListener('keydown', unlockOnce);
+
+            document.getElementById('btn-back')?.addEventListener('click', () => {
+                returnToHub();
+            });
+
+            document.getElementById('btn-next')?.addEventListener('click', () => {
+                stopSpeech();
+                document.getElementById('success-box').classList.add('scale-90');
+                setTimeout(() => returnToHub(), 180);
+            });
+
+            document.getElementById('btn-restart')?.addEventListener('click', (e) => {
+                stopSpeech();
+                document.getElementById('finale-box').classList.add('scale-90');
+                if (e.currentTarget.dataset.resetAll === 'true') {
+                    GameState.unlockedByMode.tenLevels = 1;
+                    GameState.unlockedByMode.sixDomains = 1;
+                    GameState.masteredConcepts.clear();
+                    GameState.isQaUnlocked = false;
+                }
+                setTimeout(() => returnToHub(), 180);
+            });
+
+            document.getElementById('mode-tenLevels')?.addEventListener('click', () => {
+                GameState.journeyMode = 'tenLevels';
+                renderHub();
+            });
+
+            document.getElementById('mode-sixDomains')?.addEventListener('click', () => {
+                GameState.journeyMode = 'sixDomains';
+                renderHub();
+            });
+
+            document.getElementById('btn-unlock-all')?.addEventListener('click', () => {
+                GameState.isQaUnlocked = !GameState.isQaUnlocked;
+                renderHub();
+            });
+
+            document.getElementById('btn-speech')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    toggleSpeak(document.getElementById('hub-instruction').textContent, 'hub-intro', false);
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    toggleSpeak(q.instruction, `prompt-${q.conceptNum}`, document.getElementById('instruction-box'));
+                }
+            });
+
+            document.getElementById('btn-speed')?.addEventListener('click', () => {
+                const mode = SpeechPacing.cycle();
+                document.getElementById('speed-icon').textContent = mode.icon;
+                document.getElementById('speed-label-mobile').textContent = mode.shortLabel;
+                document.getElementById('speed-label-desktop').textContent = mode.label;
+                document.getElementById('btn-speed').title = mode.title;
+
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    speak(document.getElementById('hub-instruction').textContent, null, false, 'hub-intro');
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    speak(q.instruction, null, document.getElementById('instruction-box'), `prompt-${q.conceptNum}`);
+                }
+            });
+
+            const triggerInstructionSpeech = () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    toggleSpeak(q.instruction, `prompt-${q.conceptNum}`, document.getElementById('instruction-box'));
+                }
+            };
+
+            document.getElementById('instruction-box')?.addEventListener('click', triggerInstructionSpeech);
+            document.getElementById('instruction-box')?.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerInstructionSpeech();
+                }
+            });
+
+            // Educator Modal & Voice Selector Controls
+            document.getElementById('btn-educator')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                stopSpeech();
+                loadVoices();
+                populateVoiceSelector();
+                document.getElementById('modal-educator').classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    document.getElementById('educator-box').classList.remove('scale-90');
+                    document.getElementById('btn-close-educator')?.focus();
+                });
+            });
+
+            document.getElementById('voice-select')?.addEventListener('change', (e) => {
+                const idx = Number(e.target.value);
+                if (!Number.isNaN(idx) && availableVoices[idx]) {
+                    currentVoice = availableVoices[idx];
+                    populateVoiceSelector();
+                }
+            });
+
+            document.getElementById('btn-test-voice')?.addEventListener('click', () => {
+                toggleSpeak(
+                    "Kia ora! Welcome to Pīwakawaka's Special Edition Information Technology Journey across Aotearoa for 2026–2031, exploring Agentic AI, 5G-Advanced, PQC, C2PA, and Wasm.",
+                    'voice-test',
+                    false
+                );
+            });
+
+            const closeEducatorModal = () => {
+                stopSpeech();
+                document.getElementById('educator-box').classList.add('scale-90');
+                setTimeout(() => {
+                    document.getElementById('modal-educator').classList.add('hidden');
+                    document.getElementById('btn-educator')?.focus();
+                }, 200);
+            };
+            document.getElementById('btn-close-educator')?.addEventListener('click', closeEducatorModal);
+            document.getElementById('modal-educator')?.addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) closeEducatorModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !document.getElementById('modal-educator').classList.contains('hidden')) {
+                    closeEducatorModal();
+                }
+            });
+
+            // Decoupled SFX & Music controls
+            document.getElementById('btn-sfx')?.addEventListener('click', () => SoundManager.toggleSfx());
+            document.getElementById('btn-music')?.addEventListener('click', () => SoundManager.toggleMusic());
+
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (btn && btn.dataset.silentClick !== 'true') {
+                    SoundManager.playClick();
+                }
+            });
+
+            runQaSelfCheck();
+            renderHub();
+        };
+    </script>
+</body>
+</html>
